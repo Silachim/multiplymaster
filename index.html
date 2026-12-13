@@ -2,6 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b54ce'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='40' font-family='sans-serif' font-weight='bold' fill='white'%3E%C3%97%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 <meta name="description" content="Numara – Nigeria Pilot Phase 0 · NERDC Primary 4–6 · Two-classroom RCT · Research edition">
 <title>Numara</title>
@@ -830,7 +831,7 @@ body.text-spacing p,body.text-spacing li,body.text-spacing div,body.text-spacing
           <button class="btn btn-primary" style="width:100%;justify-content:center;font-size:16px;padding:14px;" id="rs-continue-btn" onclick="confirmRegion()">
             Start Numara →
           </button>
-          <div class="rs-skip-link" onclick="openAdvanced('lang')">
+          <div class="rs-skip-link" onclick="openAdvanced('lang')" role="button" tabindex="0">
             🌍 Different country or language?
           </div>
         </div>
@@ -3576,7 +3577,7 @@ function showGradeLblOverride(){
   if(p){ p.style.display=p.style.display==='none'?'block':'none'; }
 }
 
-let selLang='en', selCurr='ccss', selNumFmt='us', selGradeLbl='grade';
+let selLang='en', selCurr='nerdc', selNumFmt='us', selGradeLbl='primary';
 function selectLang(k,el){ selLang=k; document.querySelectorAll('.lang-card').forEach(e=>e.classList.remove('selected')); el.classList.add('selected'); }
 function selectCurr(k,el){ selCurr=k; document.querySelectorAll('.curr-card').forEach(e=>e.classList.remove('selected')); el.classList.add('selected'); }
 function selectNumFmt(k,el){ selNumFmt=k; document.querySelectorAll('.nf-opt').forEach(e=>e.classList.remove('selected')); el.classList.add('selected'); /* reselect grade label */ document.querySelectorAll('#grade-lbl-options .nf-opt').forEach((e,i)=>{ if(Object.keys(GRADE_LABELS)[i]===selGradeLbl) e.classList.add('selected'); }); }
@@ -4914,6 +4915,13 @@ initLogin();
   }
   refreshConfirmCard();
 
+  // Keyboard activation for custom selection rows and links.
+  document.getElementById('region-select').addEventListener('keydown', function(e){
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="button"]')) {
+      e.preventDefault(); e.target.click();
+    }
+  });
+
   // ── Populate language list (compact rows) ──
   function buildLangList(filter){
     var list = document.getElementById('adv-lang-list'); if(!list) return;
@@ -4924,7 +4932,7 @@ initLogin();
     }).map(function(kv){
       var k=kv[0], v=kv[1];
       var sel = k===selLang;
-      return '<div class="lang-row'+(sel?' selected':'')+'" onclick="pickAdvLang(''+k+'')" role="button" tabindex="0" aria-pressed="'+sel+'">'
+      return '<div class="lang-row'+(sel?' selected':'')+'" onclick="pickAdvLang(\''+k+'\')" role="button" tabindex="0" aria-pressed="'+sel+'">'
         +'<span class="lang-row-flag">'+v.flag+'</span>'
         +'<span class="lang-row-name">'+v.name+'</span>'
         +'<span class="lang-row-native">'+v.native+'</span>'
@@ -4944,7 +4952,7 @@ initLogin();
     }).map(function(kv){
       var k=kv[0], v=kv[1];
       var sel = k===selCurr;
-      return '<div class="curr-row'+(sel?' selected':'')+'" onclick="pickAdvCurr(''+k+'')" role="button" tabindex="0" aria-pressed="'+sel+'">'
+      return '<div class="curr-row'+(sel?' selected':'')+'" onclick="pickAdvCurr(\''+k+'\')" role="button" tabindex="0" aria-pressed="'+sel+'">'
         +'<span class="curr-row-flag">'+v.flag+'</span>'
         +'<div style="flex:1;min-width:0;">'
         +'<div class="curr-row-name">'+v.name+'</div>'
@@ -4962,8 +4970,8 @@ initLogin();
     list.innerHTML = Object.entries(NUM_FORMATS).map(function(kv){
       var k=kv[0], v=kv[1];
       var sel = k===selNumFmt;
-      return '<div class="lang-row'+(sel?' selected':'')+'" onclick="pickAdvFmt(''+k+'')" role="button" tabindex="0">'
-        +'<span style="font-family:'Fredoka One',cursive;font-size:18px;min-width:60px;">'+v.example+'</span>'
+      return '<div class="lang-row'+(sel?' selected':'')+'" onclick="pickAdvFmt(\''+k+'\')" role="button" tabindex="0">'
+        +'<span style="font-family:\'Fredoka One\',cursive;font-size:18px;min-width:60px;">'+v.example+'</span>'
         +'<span class="lang-row-name" style="font-size:13px;">'+v.regions.join(', ')+'</span>'
         +'<span class="lang-row-check">✓</span>'
         +'</div>';
