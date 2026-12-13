@@ -4096,7 +4096,7 @@ function renderBStep(){
     ${buildBGrid(ci)}
     <div class="prompt"><span>💡</span> <span dir="ltr">${t('whatIs')} ${cell.eq} ${t('equals')}</span></div>
     <button class="hint-toggle" onclick="toggleSMBox('bh-${ci}')">${t('hint')}</button>
-    <div class="show-me-box" id="bh-${ci}">${Array.isArray(placeHints)?placeHints[ci]:placeHints}</div>
+    <div class="show-me-box" id="bh-${ci}">${genHint(cell.col,cell.row)}</div>
     <div class="analysis-box" id="ba-${ci}"></div>
     <div class="ans-row">
       <input class="tut-inp" id="b-inp" type="number" placeholder="${t('yourAnswer')}" onkeydown="if(event.key==='Enter')checkBCell(${ci})">
@@ -4125,36 +4125,40 @@ function buildBGrid(activeCell){
   return buildBox(BCOLS,BROWS,solvedMap,activeIdx,BN1,BN2);
 }
 
-function toggleSMBox(id){const e=document.getElementById(id);if(e)e.classList.toggle('vis');bHintUsed=true;}
+function toggleSMBox(id){const e=document.getElementById(id);if(e){e.classList.toggle('vis');if(e.classList.contains('vis')){if(id.startsWith('ph-'))ppHintUsed=true;else bHintUsed=true;}}}
 function checkBCell(ci){
   const inp=document.getElementById('b-inp'),fb=document.getElementById('b-fb');
-  const val=parseInt(inp.value,10);
+  if(!inp||inp.disabled)return;
+  const val=parseWholeAnswer(inp.value);
   if(isNaN(val)){inp.classList.add('shk');setTimeout(()=>inp.classList.remove('shk'),320);return;}
+  inp.disabled=true;
   if(val===BCELLS[ci].val){
     inp.classList.add('ok');fb.innerHTML=`<span dir="ltr">${APP.t('correct')} ${BCELLS[ci].eq} = ${APP.fmtNum(BCELLS[ci].val)}</span>`;fb.className='fb ok';
-    bSolved[ci]=true;beep(true);setTimeout(()=>bNext(),850);
+    bSolved[ci]=true;beep(true);setTimeout(()=>{if(document.getElementById('b-inp')===inp&&document.getElementById('tut-box').classList.contains('active'))bNext();},850);
   } else {
     inp.classList.add('no','shk');fb.textContent=APP.t('tryAgain');fb.className='fb no';
     const an=document.getElementById('ba-'+ci);if(an){an.textContent='💬 '+genAnalysis(BCELLS[ci].col,BCELLS[ci].row,val,BCELLS[ci].val);an.classList.add('vis');}
-    beep(false);setTimeout(()=>{inp.classList.remove('no','shk');inp.value='';inp.focus();fb.textContent='';fb.className='fb';},1200);
+    beep(false);setTimeout(()=>{if(inp.isConnected){inp.disabled=false;inp.classList.remove('no','shk');inp.value='';inp.focus();fb.textContent='';fb.className='fb';}},1200);
   }
 }
 function checkBTotal(){
   const inp=document.getElementById('b-tot'),fb=document.getElementById('b-tot-fb');
-  const val=parseInt(inp.value,10);
+  if(!inp||inp.disabled)return;
+  const val=parseWholeAnswer(inp.value);
   if(isNaN(val)){inp.classList.add('shk');setTimeout(()=>inp.classList.remove('shk'),320);return;}
+  inp.disabled=true;
   if(val===BTOTAL){
     inp.classList.add('ok');fb.innerHTML=`<span dir="ltr">${APP.t('correct')} ${APP.fmtNum(BN1)} × ${APP.fmtNum(BN2)} = ${APP.fmtNum(BTOTAL)}</span>`;fb.className='fb ok';beep(true);
     if(APP.student){APP.student.boxDone=true;saveStudent();}
     spawnParticles();
-    setTimeout(()=>{document.getElementById('box-card').innerHTML+=`<div class="done-banner">${APP.t('tutorialComplete')}</div>
+    setTimeout(()=>{if(document.getElementById('b-tot')!==inp||!document.getElementById('tut-box').classList.contains('active'))return;document.getElementById('box-card').innerHTML+=`<div class="done-banner">${APP.t('tutorialComplete')}</div>
       <div style="display:flex;gap:9px;margin-top:12px;flex-wrap:wrap;">
         <button class="btn btn-green" onclick="showScreen('student-home')">${APP.t('home')}</button>
         <button class="btn btn-ghost" onclick="startTut('pp')" style="font-size:13px;">${APP.t('partialProducts')} ${APP.t('tryOtherAlgo')}</button>
       </div>`;},700);
   } else {
     inp.classList.add('no','shk');fb.textContent=APP.t('tryAgain');fb.className='fb no';beep(false);
-    setTimeout(()=>{inp.classList.remove('no','shk');inp.value='';inp.focus();fb.textContent='';fb.className='fb';},1200);
+    setTimeout(()=>{if(inp.isConnected){inp.disabled=false;inp.classList.remove('no','shk');inp.value='';inp.focus();fb.textContent='';fb.className='fb';}},1200);
   }
 }
 function bNext(){
@@ -4201,7 +4205,7 @@ function renderPPStep(){
     ${buildPPList(ri)}
     <div class="prompt"><span>💡</span> <span dir="ltr">${t('whatIs')} ${row.eq} ${t('equals')}</span></div>
     <button class="hint-toggle" onclick="toggleSMBox('ph-${ri}')">${t('hint')}</button>
-    <div class="show-me-box" id="ph-${ri}">${Array.isArray(placeHintsPP)?placeHintsPP[ri]:placeHintsPP}</div>
+    <div class="show-me-box" id="ph-${ri}">${genHint(row.col,row.row)}</div>
     <div class="analysis-box" id="pa-${ri}"></div>
     <div class="ans-row">
       <input class="tut-inp of" id="pp-inp" type="number" placeholder="${t('yourAnswer')}" onkeydown="if(event.key==='Enter')checkPPRow(${ri})">
@@ -4241,35 +4245,39 @@ function buildPPList(activeRow){
 function checkPPRow(ri){
   const PP_ROWS=PP_ROWS_TUT;
   const inp=document.getElementById('pp-inp'),fb=document.getElementById('pp-fb');
-  const val=parseInt(inp.value,10);
+  if(!inp||inp.disabled)return;
+  const val=parseWholeAnswer(inp.value);
   if(isNaN(val)){inp.classList.add('shk');setTimeout(()=>inp.classList.remove('shk'),320);return;}
+  inp.disabled=true;
   if(val===PP_ROWS[ri].val){
     inp.classList.add('ok');fb.innerHTML=`<span dir="ltr">${APP.t('correct')} ${PP_ROWS[ri].eq} = ${APP.fmtNum(PP_ROWS[ri].val)}</span>`;fb.className='fb ok';
-    ppSolved[ri]=true;beep(true);setTimeout(()=>ppNext(),850);
+    ppSolved[ri]=true;beep(true);setTimeout(()=>{if(document.getElementById('pp-inp')===inp&&document.getElementById('tut-pp').classList.contains('active'))ppNext();},850);
   } else {
     inp.classList.add('no','shk');fb.textContent=APP.t('tryAgain');fb.className='fb no';
-    const an=document.getElementById('pa-'+ri);if(an){an.textContent='💬 '+genAnalysis(PP_ROWS[ri].a,PP_ROWS[ri].b,val,PP_ROWS[ri].val);an.classList.add('vis');}
-    beep(false);setTimeout(()=>{inp.classList.remove('no','shk');inp.value='';inp.focus();fb.textContent='';fb.className='fb';},1200);
+    const an=document.getElementById('pa-'+ri);if(an){an.textContent='💬 '+genAnalysis(PP_ROWS[ri].col,PP_ROWS[ri].row,val,PP_ROWS[ri].val);an.classList.add('vis');}
+    beep(false);setTimeout(()=>{if(inp.isConnected){inp.disabled=false;inp.classList.remove('no','shk');inp.value='';inp.focus();fb.textContent='';fb.className='fb';}},1200);
   }
 }
 function checkPPTotal(){
   const PP_ROWS=PP_ROWS_TUT,PTOTAL=PP_ROWS_TUT.reduce((a,r)=>a+r.val,0);
   const inp=document.getElementById('pp-tot'),fb=document.getElementById('pp-tot-fb');
-  const val=parseInt(inp.value,10);
+  if(!inp||inp.disabled)return;
+  const val=parseWholeAnswer(inp.value);
   if(isNaN(val)){inp.classList.add('shk');setTimeout(()=>inp.classList.remove('shk'),320);return;}
+  inp.disabled=true;
   if(val===PTOTAL){
     inp.classList.add('ok');fb.innerHTML=`<span dir="ltr">${APP.t('correct')} ${APP.fmtNum(PN1)} × ${APP.fmtNum(PN2)} = ${APP.fmtNum(PTOTAL)}</span>`;fb.className='fb ok';beep(true);
     if(APP.student){APP.student.ppDone=true;saveStudent();}
     spawnParticles();
     const card=document.getElementById('pp-card');
-    setTimeout(()=>{card.innerHTML+=`<div class="done-banner">${APP.t('tutorialComplete')}</div>
+    setTimeout(()=>{if(document.getElementById('pp-tot')!==inp||!document.getElementById('tut-pp').classList.contains('active'))return;card.innerHTML+=`<div class="done-banner">${APP.t('tutorialComplete')}</div>
       <div style="display:flex;gap:9px;margin-top:12px;flex-wrap:wrap;">
         <button class="btn btn-orange" onclick="showScreen('student-home')">${APP.t('home')}</button>
         <button class="btn btn-ghost" onclick="startTut('box')" style="font-size:13px;">${APP.t('boxMethod')} ${APP.t('tryOtherAlgo')}</button>
       </div>`;},700);
   } else {
     inp.classList.add('no','shk');fb.textContent=APP.t('tryAgain');fb.className='fb no';beep(false);
-    setTimeout(()=>{inp.classList.remove('no','shk');inp.value='';inp.focus();fb.textContent='';fb.className='fb';},1200);
+    setTimeout(()=>{if(inp.isConnected){inp.disabled=false;inp.classList.remove('no','shk');inp.value='';inp.focus();fb.textContent='';fb.className='fb';}},1200);
   }
 }
 function ppNext(){
@@ -4342,7 +4350,7 @@ function renderCoopBar(){
   bar.innerHTML=cs.players.map((p,i)=>`
     <div class="coop-player-card card${i===cs.currentPlayer?' active-turn':''}">
       <div style="font-size:22px;">${p.avatar}</div>
-      <div style="font-size:12px;font-weight:800;">${p.name}</div>
+      <div style="font-size:12px;font-weight:800;">${escapeHTML(p.name)}</div>
       <div class="coop-score" style="color:${p.color};" dir="ltr">${APP.fmtNum(p.score)}</div>
     </div>
   `).join('')+(cs.mode==='target'?`<div class="team-banner" style="flex:1;min-width:160px;" dir="ltr">🎯 ${APP.t('reachTarget')}: ${APP.fmtNum(cs.teamTarget)} — ${APP.t('score')}: ${APP.fmtNum(cs.teamScore)}</div>`:'');
@@ -4356,7 +4364,7 @@ function nextQ(){
   G.n1=rand(stage.n1[0],stage.n1[1]);
   G.n2=rand(stage.n2[0],stage.n2[1]);
   G.algo=G.gameAlgo==='both'?(G.q%2===0?'pp':'box'):G.gameAlgo;
-  G.hintUsed=false;
+  G.hintUsed=false; G.locked=false; G.questionDone=false;
   buildGameSteps();
   document.getElementById('g-n1').textContent=APP.fmtNum(G.n1);
   document.getElementById('g-n2').textContent=APP.fmtNum(G.n2);
@@ -4425,12 +4433,10 @@ function buildGamePP(){
 }
 
 function genHint(a,b){
-  const t=k=>APP.t(k);
-  if(String(a).length===1&&String(b).length===1) return `${t('whatIs')} ${a} × ${b}?`;
-  const pv1=placeVals(a),pv2=placeVals(b);
-  const hints=t('placeHintBox');
-  if(Array.isArray(hints)) return hints[0];
-  return `${APP.fmtNum(a)} = ${pv1.map(v=>APP.fmtNum(v)).join(' + ')} · ${APP.fmtNum(b)} = ${pv2.map(v=>APP.fmtNum(v)).join(' + ')}`;
+  const factor=n=>{let unit=n,scale=1;while(unit>0&&unit%10===0){unit/=10;scale*=10;}return [unit,scale];};
+  const [u,x]=factor(a),[v,y]=factor(b);
+  const parts=[u,v,...(x>1?[x]:[]),...(y>1?[y]:[])];
+  return APP.fmtNum(a)+' × '+APP.fmtNum(b)+' = '+parts.map(n=>APP.fmtNum(n)).join(' × ')+' = ?';
 }
 function toggleGameHint(){
   const box=document.getElementById('g-hint-box');
@@ -4446,11 +4452,13 @@ function toggleGameHint(){
 }
 
 function checkStep(){
-  const G=APP.G;if(G.stepIdx>=G.steps.length) return;
+  const G=APP.G;if(G.locked||G.questionDone||G.stepIdx>=G.steps.length) return;
   const inp=document.getElementById('g-step-inp'),sfb=document.getElementById('g-sfb');
-  const val=parseInt(inp.value,10);
+  const val=parseWholeAnswer(inp.value);
   if(isNaN(val)){inp.classList.add('shk');setTimeout(()=>inp.classList.remove('shk'),320);return;}
   const s=G.steps[G.stepIdx];
+  G.locked=true;
+  const q=G.q;
   if(val===s.val){
     inp.classList.add('ok');
     const msg=`${APP.t('correct').split('!')[0]}! ${APP.fmtNum(s.a)} × ${APP.fmtNum(s.b)} = ${APP.fmtNum(s.val)}`;
@@ -4461,7 +4469,7 @@ function checkStep(){
     document.getElementById('g-hint-btn').setAttribute('aria-expanded','false');
     document.getElementById('g-analysis').classList.remove('show');
     document.getElementById('g-hint-box').classList.remove('show');
-    setTimeout(()=>renderGameStep(),700);
+    setTimeout(()=>{if(APP.G===G&&G.q===q&&!G.questionDone){G.locked=false;renderGameStep();}},700);
   } else {
     inp.classList.add('no','shk');
     const errMsg=APP.t('tryAgain');
@@ -4470,7 +4478,7 @@ function checkStep(){
     beep(false);
     const an=document.getElementById('g-analysis');an.classList.add('show');an.textContent='💬 '+genAnalysis(s.a,s.b,val,s.val);
     const key=`${s.a}×${s.b}`;G.wrongAttempts[key]=(G.wrongAttempts[key]||0)+1;classErrPatterns[key]=(classErrPatterns[key]||0)+1;
-    setTimeout(()=>{inp.classList.remove('no','shk');inp.value='';inp.focus();sfb.textContent='';sfb.className='sfb';},1200);
+    setTimeout(()=>{if(APP.G===G&&G.q===q&&!G.questionDone){G.locked=false;inp.classList.remove('no','shk');inp.value='';inp.focus();sfb.textContent='';sfb.className='sfb';}},1200);
   }
 }
 
@@ -4484,6 +4492,7 @@ function genAnalysis(a,b,given,correct){
 
 function showFinalStep(){
   const G=APP.G,total=G.steps.reduce((a,s)=>a+s.val,0);
+  if(G.questionDone)return;
   const sumTxt=G.steps.map(s=>APP.fmtNum(s.val)).join(' + ')+' = ?';
   document.getElementById('g-sum-disp').innerHTML=`<span dir="ltr">${sumTxt}</span>`;
   document.getElementById('g-final-card').style.display='block';
@@ -4497,11 +4506,13 @@ function showFinalStep(){
 
 function submitFinal(){
   const G=APP.G,inp=document.getElementById('g-final-inp'),fb=document.getElementById('g-gfb');
-  const val=parseInt(inp.value,10);
+  if(G.locked||G.questionDone||G.stepIdx!==G.steps.length)return;
+  const val=parseWholeAnswer(inp.value);
   if(isNaN(val)){inp.classList.add('shk');setTimeout(()=>inp.classList.remove('shk'),320);return;}
-  clearGTimer();
+  G.locked=true; const q=G.q;
   const total=G.steps.reduce((a,s)=>a+s.val,0);
   if(val===total){
+    G.questionDone=true;clearGTimer();
     G.correct++;G.streak++;if(G.streak>G.bestStreak)G.bestStreak=G.streak;
     const tBonus=Math.round((G.timerVal/G.timerMax)*60),mult=G.streak>=5?1.5:1,hBonus=G.hintUsed?0:15;
     const pts=Math.round((100+tBonus+hBonus)*mult);
@@ -4522,18 +4533,18 @@ function submitFinal(){
     document.getElementById('g-sc').textContent=APP.fmtNum(G.score);
     document.getElementById('g-str').textContent=G.streak;renderSdots();
     logClassActivity(true,G.n1,G.n2,total);
-    setTimeout(nextQ,1500);
+    setTimeout(()=>{if(APP.G===G&&G.q===q&&document.getElementById('game').classList.contains('active'))nextQ();},1500);
   } else {
-    G.streak=0;G.skillData[G.algo].total++;
-    if(G.isCoop&&APP.coopState){APP.coopState.teamStreak=0;APP.coopState.currentPlayer=(APP.coopState.currentPlayer+1)%APP.coopState.players.length;renderCoopBar();}
+    G.streak=0;
+    if(G.isCoop&&APP.coopState){APP.coopState.teamStreak=0;renderCoopBar();}
     inp.classList.add('no','shk');setTimeout(()=>inp.classList.remove('shk'),320);
     const wrngMsg=APP.t('tryAgain');
     fb.textContent=wrngMsg; fb.className='gfb no';
     announce(wrngMsg,'assertive');
     beep(false);
     document.getElementById('g-str').textContent=G.streak;renderSdots();
-    logClassActivity(false,G.n1,G.n2,total);
-    setTimeout(()=>{inp.classList.remove('no');inp.value='';inp.focus();fb.textContent='';fb.className='gfb';},1400);
+    logClassActivity(false,G.n1,G.n2,val);
+    setTimeout(()=>{if(APP.G===G&&G.q===q&&!G.questionDone){G.locked=false;inp.classList.remove('no');inp.value='';inp.focus();fb.textContent='';fb.className='gfb';}},1400);
   }
 }
 
@@ -4559,6 +4570,10 @@ function startGTimer(){
 function clearGTimer(){clearInterval(APP.G.timerInt||null);}
 function timeOut(){
   const G=APP.G,total=G.steps.reduce((a,s)=>a+s.val,0);
+  if(G.questionDone)return;
+  G.questionDone=true;G.locked=true;const q=G.q;
+  G.skillData[G.algo].total++;
+  if(G.isCoop&&APP.coopState){const cs=APP.coopState;cs.teamStreak=0;cs.currentPlayer=(cs.currentPlayer+1)%cs.players.length;renderCoopBar();}
   G.streak=0;renderSdots();
   const touMsg=`${APP.t('timesUp')} ${APP.fmtNum(G.n1)} × ${APP.fmtNum(G.n2)} = ${APP.fmtNum(total)}`;
   document.getElementById('g-gfb').innerHTML=`<span dir="ltr">${touMsg}</span>`;
@@ -4566,7 +4581,7 @@ function timeOut(){
   document.getElementById('g-str').textContent=0;
   announce(touMsg,'assertive');
   ttsSpeak(APP.t('timesUp'));
-  setTimeout(nextQ,2200);
+  setTimeout(()=>{if(APP.G===G&&G.q===q&&document.getElementById('game').classList.contains('active'))nextQ();},2200);
 }
 function renderSdots(){
   const G=APP.G,el=document.getElementById('g-sdots');el.innerHTML='';
@@ -4590,10 +4605,10 @@ function endGame(){
     if(acc===100)s.perfectSessions++;
     if(!G.hintThisSession)s.noHintSessions++;
     // Per-algorithm accuracy tracking
-    s.boxAttempts=(s.boxAttempts||0)+(G.algo==='box'?G.totalQ:0);
-    s.boxCorrect=(s.boxCorrect||0)+(G.algo==='box'?G.correct:0);
-    s.ppAttempts=(s.ppAttempts||0)+(G.algo==='pp'?G.totalQ:0);
-    s.ppCorrect=(s.ppCorrect||0)+(G.algo==='pp'?G.correct:0);
+    s.boxAttempts=(s.boxAttempts||0)+G.skillData.box.total;
+    s.boxCorrect=(s.boxCorrect||0)+G.skillData.box.correct;
+    s.ppAttempts=(s.ppAttempts||0)+G.skillData.pp.total;
+    s.ppCorrect=(s.ppCorrect||0)+G.skillData.pp.correct;
     // Stage accuracy
     if(!s.stageAccuracy)s.stageAccuracy=APP.getStages().map(()=>null);
     if(!s.stageAttempts)s.stageAttempts=APP.getStages().map(()=>0);
@@ -4601,10 +4616,10 @@ function endGame(){
     s.stageAccuracy[G.stageIdx]=old===null||old===undefined?acc:Math.round((old+acc)/2);
     s.stageAttempts[G.stageIdx]=(s.stageAttempts[G.stageIdx]||0)+1;
     s.sessions=s.sessions||[];
-    s.sessions.push({diff:G.stage.lbl,algo:G.algo,correct:G.correct,total:G.totalQ,acc,score:G.score,date:new Date().toLocaleDateString()});
+    s.sessions.push({diff:G.stage.lbl,algo:G.gameAlgo,correct:G.correct,total:G.totalQ,acc,score:G.score,date:new Date().toLocaleDateString()});
     if(s.sessions.length>50)s.sessions.shift();
     // Sync real student into teacher roster (creates or updates)
-    syncRealStudent(s,G.score,G.correct,G.totalQ,G.bestStreak,G.algo);
+    syncRealStudent(s,G.score,G.correct,G.totalQ,G.bestStreak,G.skillData);
     saveStudent();
   }
   document.getElementById('r-trophy').textContent=t2;
@@ -4642,7 +4657,7 @@ function endGame(){
       ${sorted.map((p,i)=>`<div class="lb-row" style="margin-bottom:7px;">
         <div class="lb-rank ${i===0?'gold':i===1?'silver':i===2?'bronze':''}">${['🥇','🥈','🥉','4️⃣'][i]}</div>
         <div class="lb-avatar">${p.avatar}</div>
-        <div class="lb-info"><div class="lb-name" style="color:${p.color}">${p.name}</div></div>
+        <div class="lb-info"><div class="lb-name" style="color:${p.color}">${escapeHTML(p.name)}</div></div>
         <div class="lb-score" style="color:${p.color}" dir="ltr">${APP.fmtNum(p.score)}</div>
       </div>`).join('')}
       <div style="font-size:14px;font-weight:800;color:var(--indigo);margin-top:10px;" dir="ltr">${APP.t('score')}: ${APP.fmtNum(cs.teamScore)}</div>
@@ -4699,7 +4714,7 @@ function renderLeaderboard(){
     <div class="lb-row">
       <div class="lb-rank ${i===0?'gold':i===1?'silver':i===2?'bronze':''}">${ranks[i]||i+1}</div>
       <div class="lb-avatar" style="background:${s.color}22;">${s.avatar}</div>
-      <div class="lb-info"><div class="lb-name">${s.name}</div><div class="lb-detail" dir="ltr">${s.correct}/${s.attempts} · ${s.attempts>0?Math.round(s.correct/s.attempts*100):0}%</div></div>
+      <div class="lb-info"><div class="lb-name">${escapeHTML(s.name)}</div><div class="lb-detail" dir="ltr">${s.correct}/${s.attempts} · ${s.attempts>0?Math.round(s.correct/s.attempts*100):0}%</div></div>
       <div style="flex:1;height:6px;background:var(--border);border-radius:50px;overflow:hidden;"><div style="height:100%;width:${Math.round(s.score/max*100)}%;background:${s.color};border-radius:50px;float:${document.documentElement.dir==='rtl'?'right':'left'};"></div></div>
       <div class="lb-score" style="color:${s.color}" dir="ltr">${APP.fmtNum(s.score)}</div>
       <div class="lb-status ${s.online?'on':'off'}"></div>
@@ -4707,7 +4722,7 @@ function renderLeaderboard(){
 }
 function renderActivityLog(){
   document.getElementById('class-log').innerHTML=classLog.slice(0,14).map(e=>`
-    <div class="log-entry"><span>${e.name}: <span dir="ltr">${APP.fmtNum(e.n1)} × ${APP.fmtNum(e.n2)}</span></span><span class="${e.ok?'log-ok':'log-no'}" dir="ltr">${e.ok?'✓ '+APP.fmtNum(e.ans):'✗'}</span></div>`).join('')||
+    <div class="log-entry"><span>${escapeHTML(e.name)}: <span dir="ltr">${APP.fmtNum(e.n1)} × ${APP.fmtNum(e.n2)}</span></span><span class="${e.ok?'log-ok':'log-no'}" dir="ltr">${e.ok?'✓ '+APP.fmtNum(e.ans):'✗'}</span></div>`).join('')||
     `<div style="color:var(--muted);font-size:12px;padding:10px;">${APP.t('noSessions')}</div>`;
 }
 function logClassActivity(ok,n1,n2,ans){
@@ -4715,7 +4730,7 @@ function logClassActivity(ok,n1,n2,ans){
   classLog.unshift({name:APP.student.name,n1,n2,ans,ok});
   if(classLog.length>60)classLog.pop();
 }
-function syncRealStudent(studentObj, score, correct, total, streak, algo){
+function syncRealStudent(studentObj, score, correct, total, streak, skills){
   // Find or create this real student in the class roster
   let entry = simStudents.find(x=>x.name===studentObj.name && x.code===studentObj.code);
   if(!entry){
@@ -4734,8 +4749,8 @@ function syncRealStudent(studentObj, score, correct, total, streak, algo){
   entry.attempts += total;
   entry.streak = Math.max(entry.streak, streak);
   entry.online = true;
-  if(algo==='box'){ entry.boxAttempts=(entry.boxAttempts||0)+total; entry.boxCorrect=(entry.boxCorrect||0)+correct; }
-  if(algo==='pp'){  entry.ppAttempts=(entry.ppAttempts||0)+total;   entry.ppCorrect=(entry.ppCorrect||0)+correct; }
+  entry.boxAttempts=(entry.boxAttempts||0)+skills.box.total; entry.boxCorrect=(entry.boxCorrect||0)+skills.box.correct;
+  entry.ppAttempts=(entry.ppAttempts||0)+skills.pp.total; entry.ppCorrect=(entry.ppCorrect||0)+skills.pp.correct;
 }
 function addSimStudent(){
   const used=simStudents.map(s=>s.name),avail=SIM_NAMES.filter(n=>!used.includes(n));
@@ -4771,7 +4786,7 @@ function renderStudentCards(){
     return `<div class="card" style="padding:16px;border:2px solid ${strug?'var(--red)':'var(--border)'};">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
         <div style="font-size:28px;">${s.avatar}</div>
-        <div><div style="font-size:14px;font-weight:900;">${s.name}</div>
+        <div><div style="font-size:14px;font-weight:900;">${escapeHTML(s.name)}</div>
         ${strug?`<div style="font-size:11px;color:var(--red);font-weight:800;">⚠ ${APP.t('keepGoing')}</div>`:''}
         <div style="font-size:11px;color:var(--muted);">${onlineLbl}</div></div>
       </div>
@@ -4872,11 +4887,13 @@ function beep(ok){
 }
 
 /* ── UTILS ── */
+function parseWholeAnswer(value){const s=String(value).trim();if(!/^\d+$/.test(s))return NaN;const n=Number(s);return Number.isSafeInteger(n)?n:NaN;}
+function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
 function placeVals(n){return String(n).split('').map((d,i,arr)=>parseInt(d)*Math.pow(10,arr.length-1-i)).filter(v=>v>0);}
 function animCard(id){const e=document.getElementById(id);if(!e)return;e.classList.remove('su');void e.offsetWidth;e.classList.add('su');}
 function confirmExit(){document.getElementById('exit-modal').style.display='flex';}
-function doExit(){clearGTimer();document.getElementById('exit-modal').style.display='none';showScreen('student-home');}
+function doExit(){clearGTimer();APP.G.questionDone=true;APP.G.locked=true;document.getElementById('exit-modal').style.display='none';showScreen('student-home');}
 
 /* ── INIT ── */
 initRegionSelect();
@@ -5100,7 +5117,7 @@ function pilotId(){
 // Session logging — hooked into endGame
 function logResearchSession(G, student){
   if(!PILOT.isConfigured) return;
-  const anonId = student ? anonymiseId(student.name, student.code) : 'GUEST';
+  const anonId = student ? anonymiseId(student.name, pilotId()) : 'GUEST';
   const entry = {
     ts: new Date().toISOString(),
     pilot_id: pilotId(),
@@ -5111,13 +5128,14 @@ function logResearchSession(G, student){
     anon_id: anonId,
     stage: G.stage ? G.stage.lbl : '',
     std_code: G.stage ? G.stage.std : '',
-    algorithm: G.algo || '',
+    algorithm: G.gameAlgo || G.algo || '',
     q_total: G.totalQ || 0,
     q_correct: G.correct || 0,
     accuracy_pct: G.totalQ > 0 ? Math.round(G.correct/G.totalQ*100) : 0,
     score: G.score || 0,
     best_streak: G.bestStreak || 0,
-    hint_used: G.hintUsed ? 1 : 0,
+    hint_used: G.hintThisSession ? 1 : 0,
+    app_version: 'Numara-Phase0-v1.0.1',
     xp_earned: G.xpEarned || 0,
     box_correct: (G.skillData && G.skillData.box) ? G.skillData.box.correct : 0,
     box_total: (G.skillData && G.skillData.box) ? G.skillData.box.total : 0,
@@ -5132,8 +5150,11 @@ function logResearchSession(G, student){
 // Hook into endGame
 const _origEndGame = endGame;
 endGame = function(){
+  const G=APP.G, student=APP.student;
+  if(G.sessionRecorded)return;
+  G.sessionRecorded=true;
   _origEndGame.apply(this, arguments);
-  setTimeout(function(){ if(APP.G && APP.student) logResearchSession(APP.G, APP.student); }, 200);
+  if(student && student.code!=='GUEST') logResearchSession(G,student);
 };
 
 // ── CONDITION TAGGING ──
@@ -5205,14 +5226,14 @@ function launchFixedAssessment(type){
     alert('Please complete the Pilot Setup first (school name and classroom condition required).');
     return;
   }
-  var name = prompt('Enter student name or ID (will be anonymised — not stored):');
+  var name = prompt('Enter the same participant name or study ID used for this pilot (pseudonymized in exports):');
   if(!name) return;
   ASSESS.type    = type;
   ASSESS.items   = NERDC_ITEMS.slice();
   ASSESS.idx     = 0;
   ASSESS.answers = [];
   ASSESS.startTs = new Date().toISOString();
-  ASSESS.anonId  = anonymiseId(name.trim(), PILOT.classLabel);
+  ASSESS.anonId  = anonymiseId(name.trim(), pilotId());
   var typeLabel = type === 'pre' ? 'Pre-Assessment' : 'Post-Assessment';
   var lbl = document.getElementById('assess-type-label');
   if(lbl) lbl.textContent = typeLabel;
@@ -5224,6 +5245,7 @@ function launchFixedAssessment(type){
 
 function renderAssessItem(){
   var item  = ASSESS.items[ASSESS.idx];
+  ASSESS.itemStart = Date.now();
   var total = ASSESS.items.length;
   var pct   = Math.round((ASSESS.idx / total) * 100);
   document.getElementById('assess-progress-fill').style.width = pct + '%';
@@ -5240,30 +5262,27 @@ function renderAssessItem(){
 
 function submitAssessAnswer(){
   var inp     = document.getElementById('assess-inp');
-  var val     = parseInt(inp.value, 10);
+  var val     = parseWholeAnswer(inp.value);
   if(isNaN(val)){
     inp.classList.add('shk');
     setTimeout(function(){ inp.classList.remove('shk'); }, 320);
     return;
   }
   var item    = ASSESS.items[ASSESS.idx];
+  if(!item || ASSESS.answers.length!==ASSESS.idx || !document.getElementById('assessment').classList.contains('active'))return;
   var correct = item.n1 * item.n2;
   var isOk    = val === correct;
   ASSESS.answers.push({
     item_id: item.id, band: item.band, std: item.std,
     n1: item.n1, n2: item.n2,
     answer: val, correct: correct, is_correct: isOk ? 1 : 0,
+    response_time_ms: Math.max(0, Date.now()-ASSESS.itemStart),
   });
-  inp.style.borderColor = isOk ? 'var(--green)' : 'var(--red)';
-  inp.style.background  = isOk ? 'var(--green-lt)' : 'var(--red-lt)';
-  var fb = document.getElementById('assess-fb');
-  fb.textContent = isOk ? 'Correct!' : (item.n1 + ' x ' + item.n2 + ' = ' + correct);
-  fb.style.color = isOk ? 'var(--green-dk)' : 'var(--red)';
-  setTimeout(function(){
-    ASSESS.idx++;
-    if(ASSESS.idx < ASSESS.items.length){ renderAssessItem(); }
-    else { finishAssessment(); }
-  }, isOk ? 600 : 1600);
+  // Research assessment: do not disclose correctness or the answer between items.
+  inp.value='';
+  ASSESS.idx++;
+  if(ASSESS.idx < ASSESS.items.length){ renderAssessItem(); }
+  else { finishAssessment(); }
 }
 
 function finishAssessment(){
@@ -5279,6 +5298,7 @@ function finishAssessment(){
   var record = {
     ts: new Date().toISOString(), start_ts: ASSESS.startTs,
     type: ASSESS.type, pilot_id: pilotId(),
+    app_version: 'Numara-Phase0-v1.0.1',
     condition: PILOT.condition, school: PILOT.school,
     class_label: PILOT.classLabel, teacher_id: PILOT.teacherId,
     anon_id: ASSESS.anonId,
@@ -5347,7 +5367,7 @@ function exportFullBundle(){
   var sessions=APP.store.get('research_sessions')||[];
   var assessments=APP.store.get('research_assessments')||[];
   var bundle={
-    setup:{export_ts:new Date().toISOString(),pilot_id:pilotId(),condition:PILOT.condition,school:PILOT.school,class_label:PILOT.classLabel,teacher_id:PILOT.teacherId,session_count:sessions.length,assess_count:assessments.length,app_version:'Numara-Phase0-v1.0',curriculum:'NERDC Nigeria'},
+    setup:{export_ts:new Date().toISOString(),pilot_id:pilotId(),condition:PILOT.condition,school:PILOT.school,class_label:PILOT.classLabel,teacher_id:PILOT.teacherId,session_count:sessions.length,assess_count:assessments.length,app_version:'Numara-Phase0-v1.0.1',curriculum:'NERDC Nigeria'},
     sessions:sessions,
     assessments:assessments
   };
