@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b54ce'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='40' font-family='sans-serif' font-weight='bold' fill='white'%3E%C3%97%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
-<meta name="description" content="Numara – Nigeria Pilot Phase 0 · NERDC Primary 4–6 · Two-classroom RCT · Research edition">
+<meta name="description" content="Numara – Nigeria Pilot Phase 0 · Fixed pilot instrument · Primary 4–6; separate from class-level practice · Research edition">
 <title>Numara</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
@@ -805,7 +805,7 @@ body.text-spacing p,body.text-spacing li,body.text-spacing div,body.text-spacing
           <div class="rs-confirm-row">
             <span class="rs-confirm-row-icon">🗣</span>
             <span class="rs-confirm-row-label">Language</span>
-            <span class="rs-confirm-row-value" id="cf-lang">English</span>
+            <span class="rs-confirm-row-value" id="cf-lang">English (UK)</span>
             <span class="rs-confirm-change" onclick="openAdvanced('lang')" role="button" tabindex="0">Change</span>
           </div>
           <div class="rs-confirm-row">
@@ -901,18 +901,18 @@ body.text-spacing p,body.text-spacing li,body.text-spacing div,body.text-spacing
      SCREEN 2: LANDING
 ══════════════════════════════════════ -->
 <div class="screen" id="landing">
-  <div class="land-wrap" role="main" id="main-content">
+  <div class="land-wrap" role="main" id="main-content-2">
 
     <!-- Hero card -->
     <div class="land-hero">
       <div class="land-hero-text">
-        <div class="land-pilot-label" id="land-pilot-label">Nigeria Pilot · Phase 0 · NERDC</div>
+        <div class="land-pilot-label" id="land-pilot-label">Mathematics learning &amp; research</div>
         <h1 class="land-title">Nu<span>mara</span></h1>
-        <div class="land-desc" id="land-sub">Multidigit multiplication mastery — box method and partial products</div>
+        <div class="land-desc" id="land-sub">Class-level multiplication learning — box method and partial products</div>
         <div class="land-badges">
-          <span class="land-badge land-badge-green">✓ Offline-ready</span>
+          <span class="land-badge land-badge-green">✓ Local progress</span>
           <span class="land-badge land-badge-indigo" id="land-curr-badge">NERDC aligned</span>
-          <span class="land-badge land-badge-orange" id="land-lang-badge">English</span>
+          <span class="land-badge land-badge-orange" id="land-lang-badge">English (UK)</span>
         </div>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;">
@@ -923,46 +923,32 @@ body.text-spacing p,body.text-spacing li,body.text-spacing div,body.text-spacing
 
     <!-- Role cards -->
     <div class="role-cards">
-      <div class="role-card sc card" onclick="showScreen('student-login')" style="cursor:pointer;">
-        <div class="role-card-header">
-          <div class="role-icon-wrap student">🎒</div>
-          <div>
-            <h2 id="land-student-lbl">Student</h2>
-            <div style="font-size:12px;color:var(--muted);font-weight:700;">Learn and practise</div>
-          </div>
-        </div>
-        <p id="land-student-desc">Enter your name and class code to begin. Your progress is saved on this device.</p>
-        <div class="role-tag-row">
-          <span class="role-tag">Box method</span>
-          <span class="role-tag">Partial products</span>
-          <span class="role-tag">Primary 4–6</span>
-        </div>
-        <button class="btn btn-primary btn-wide" id="land-student-btn">Enter as student</button>
-      </div>
-      <div class="role-card tc card" onclick="enterTeacher()" style="cursor:pointer;">
-        <div class="role-card-header">
-          <div class="role-icon-wrap teacher">📋</div>
-          <div>
-            <h2 id="land-teacher-lbl">Teacher / Researcher</h2>
-            <div style="font-size:12px;color:var(--muted);font-weight:700;">Monitor and export</div>
-          </div>
-        </div>
-        <p id="land-teacher-desc">View live class activity, run fixed assessments, and export anonymised research data.</p>
-        <div class="role-tag-row">
-          <span class="role-tag">Live dashboard</span>
-          <span class="role-tag">Pre / post test</span>
-          <span class="role-tag">CSV export</span>
-        </div>
-        <button class="btn btn-green btn-wide" id="land-teacher-btn">Open dashboard</button>
-      </div>
+      <article class="role-card tc card">
+        <div class="role-card-header"><div class="role-icon-wrap teacher">🏫</div><div><h2>Classroom</h2><div style="font-size:12px;color:var(--muted)">Teacher-led learning</div></div></div>
+        <p>Create a class, set the class level and assign practice. Pupils join with a class code.</p>
+        <div class="role-tag-row"><span class="role-tag">Class activities</span><span class="role-tag">Pupil reports</span></div>
+        <button class="btn btn-green btn-wide" onclick="openClassroom()">Open Classroom</button>
+      </article>
+      <article class="role-card sc card">
+        <div class="role-card-header"><div class="role-icon-wrap student">🎒</div><div><h2>Students</h2><div style="font-size:12px;color:var(--muted)">Independent learning</div></div></div>
+        <p>Choose your class level, learn at your own pace and save progress on this device. No teacher required.</p>
+        <div class="role-tag-row"><span class="role-tag">Tutorials</span><span class="role-tag">Practice &amp; reasoning</span></div>
+        <button class="btn btn-primary btn-wide" onclick="openStudent('independent')">Start learning</button>
+      </article>
+      <article class="role-card card">
+        <div class="role-card-header"><div class="role-icon-wrap teacher">🔬</div><div><h2>Researcher</h2><div style="font-size:12px;color:var(--muted)">Study administration</div></div></div>
+        <p>Configure a pilot study, manage participant IDs, administer assessments and export detailed records.</p>
+        <div class="role-tag-row"><span class="role-tag">Study setup</span><span class="role-tag">Research exports</span></div>
+        <button class="btn btn-teal btn-wide" onclick="openResearcher()">Open Researcher</button>
+      </article>
     </div>
-
+    <p style="font-size:12px;color:var(--muted);text-align:center;margin:-12px 0 20px">Review edition: classroom and research records stay on this browser; use invented participant IDs only until secure accounts and synchronisation are enabled.</p>
     <!-- Footer bar -->
     <div class="land-footer-bar">
       <div class="land-stats">
         <div class="land-stat"><div class="land-stat-n">14</div><div class="land-stat-l">Languages</div></div>
         <div class="land-stat"><div class="land-stat-n">20+</div><div class="land-stat-l">Curricula</div></div>
-        <div class="land-stat"><div class="land-stat-n">100%</div><div class="land-stat-l">Offline</div></div>
+        <div class="land-stat"><div class="land-stat-n">3</div><div class="land-stat-l">Learning environments</div></div>
       </div>
       <div class="land-a11y-row">
         <span style="font-size:11px;font-weight:800;color:var(--muted);">Accessibility:</span>
@@ -978,20 +964,27 @@ body.text-spacing p,body.text-spacing li,body.text-spacing div,body.text-spacing
 <!-- ══════════════════════════════════════
      SCREEN 3: STUDENT LOGIN
 ══════════════════════════════════════ -->
+<div class="screen" id="classroom-menu"><div class="land-wrap" role="main">
+<button class="btn btn-ghost btn-sm" onclick="showScreen('landing')">← Home</button><h1 style="margin:16px 0">Classroom</h1>
+<p style="color:var(--muted);margin-bottom:18px">Local review workspace: the teacher and pupils can use the same browser. Cross-device joining requires the secure backend.</p>
+<div class="role-cards"><div class="role-card card"><h2>Teacher</h2><p>Set up class levels, activities and review pupil progress.</p><button class="btn btn-green btn-wide" onclick="enterTeacher()">Teacher dashboard</button></div>
+<div class="role-card card"><h2>Pupil</h2><p>Join a class created on this device using the assigned class code.</p><button class="btn btn-primary btn-wide" onclick="openStudent('classroom')">Join class</button></div></div></div></div>
 <div class="screen" id="student-login">
-  <div class="login-wrap" role="main" id="main-content">
-    <button class="btn btn-ghost btn-sm" onclick="showScreen('landing')" style="margin-bottom:16px;" id="login-back-btn">← Back</button>
+  <div class="login-wrap" role="main" id="main-content-3">
+    <button class="btn btn-ghost btn-sm" onclick="backStudentLogin()" style="margin-bottom:16px;" id="login-back-btn">← Back</button>
     <div class="login-card card">
       <div class="login-title" id="login-title">👋 Welcome!</div>
       <div class="login-sub" id="login-sub">Set up your profile to save your progress</div>
       <div class="inp-group">
-        <label id="login-name-lbl">Your Name</label>
-        <input class="inp" id="l-name" maxlength="20" aria-required="true" autocomplete="given-name">
+        <label id="login-name-lbl" for="l-name">Choose a nickname or assigned pupil ID</label>
+        <input class="inp" id="l-name" maxlength="32" aria-required="true" autocomplete="off" placeholder="e.g. Learner 01">
       </div>
-      <div class="inp-group">
-        <label id="login-code-lbl">Class Code (from teacher)</label>
+      <div class="inp-group" id="login-code-group">
+        <label id="login-code-lbl" for="l-code">Class Code (from teacher)</label>
         <input class="inp" id="l-code" placeholder="e.g. MM2024" maxlength="8" style="letter-spacing:4px;text-transform:uppercase;" aria-required="false" autocomplete="off">
       </div>
+      <div class="inp-group"><label for="l-class">Class level</label><select class="inp" id="l-class" required></select><p id="l-class-note" style="font-size:12px;color:var(--muted);margin-top:5px">Your level determines which questions you receive.</p></div>
+      <p id="login-error" role="alert" style="color:var(--red);font-size:13px"></p>
       <div class="inp-group">
         <label id="login-av-lbl">Choose Avatar</label>
         <div class="avatar-grid" id="av-grid"></div>
@@ -1012,13 +1005,13 @@ body.text-spacing p,body.text-spacing li,body.text-spacing div,body.text-spacing
      SCREEN 4: STUDENT HOME
 ══════════════════════════════════════ -->
 <div class="screen" id="student-home">
-  <div class="sh-wrap" role="main" id="main-content">
+  <div class="sh-wrap" role="main" id="main-content-4">
     <div class="sh-nav">
       <div class="sh-user">
         <div class="sh-avatar" id="sh-av">🦊</div>
         <div>
           <div class="sh-name" id="sh-uname">Student</div>
-          <div class="sh-level"><span id="sh-lv-lbl">Level</span> <span id="sh-lv">1</span></div>
+          <div class="sh-level"><span id="sh-class">Class</span> · <span id="sh-lv-lbl">Level</span> <span id="sh-lv">1</span></div>
         </div>
         <div style="margin-left:8px;">
           <div style="font-size:10px;font-weight:800;color:var(--muted);" dir="ltr">XP <span id="sh-xp">0</span>/<span id="sh-xpn">100</span></div>
@@ -1030,6 +1023,7 @@ body.text-spacing p,body.text-spacing li,body.text-spacing div,body.text-spacing
         <button class="sh-tab" onclick="shTab('practise',this)" id="tab-practice-btn" role="tab" aria-selected="false">🎮 Practise</button>
         <button class="sh-tab" onclick="shTab('coop',this)" id="tab-coop-btn" role="tab" aria-selected="false">🤝 Team</button>
         <button class="sh-tab" onclick="shTab('progress',this)" id="tab-progress-btn" role="tab" aria-selected="false">📊 Progress</button>
+        <button class="sh-tab" onclick="shTab('reasoning',this)" id="tab-reasoning-btn" role="tab" aria-selected="false">🧩 Reasoning</button>
         <button class="sh-tab" onclick="shTab('tools',this)" id="tab-tools-btn" role="tab" aria-selected="false">🛠 Tools</button>
       </nav>
       <button class="btn btn-ghost btn-sm" onclick="showScreen('landing')" id="sh-exit-btn" style="margin-left:auto;">Exit</button>
@@ -1131,6 +1125,15 @@ body.text-spacing p,body.text-spacing li,body.text-spacing div,body.text-spacing
       </div>
     </div>
 
+    <div class="sh-panel" id="panel-reasoning">
+      <div class="card" style="padding:22px;max-width:760px;margin:0 auto">
+        <h2>Mathematical Reasoning Lab</h2>
+        <p style="color:var(--muted)">Investigate strategies, explain errors and solve multiplication in context.</p>
+        <div id="reason-task" style="margin:16px 0"></div>
+        <div id="reason-feedback" role="status" style="font-weight:700;margin:12px 0"></div>
+        <button class="btn btn-primary" onclick="newReasoningTask()">New problem</button>
+      </div>
+    </div>
     <!-- TOOLS -->
     <div class="sh-panel" id="panel-tools">
       <div style="font-size:20px;font-weight:900;margin-bottom:14px;" id="tools-title">🛠 Learning Tools</div>
@@ -1216,7 +1219,7 @@ body.text-spacing p,body.text-spacing li,body.text-spacing div,body.text-spacing
 
 <!-- TUTORIALS, GAME, RESULTS, TEACHER — same structure as v4 but with i18n labels -->
 <div class="screen" id="tut-box">
-  <div class="tshell" role="main" id="main-content">
+  <div class="tshell" role="main" id="main-content-5">
     <div class="t-topbar" style="flex-wrap:wrap;gap:8px;">
       <button class="btn btn-ghost btn-sm" onclick="showScreen('student-home')" id="tut-back-btn">← Back</button>
       <div class="box-fmt-chooser" style="margin-bottom:0;" id="tut-box-fmt">
@@ -1247,7 +1250,7 @@ body.text-spacing p,body.text-spacing li,body.text-spacing div,body.text-spacing
 </div>
 
 <div class="screen" id="game">
-  <div class="gwrap" id="main-content" role="main">
+  <div class="gwrap" id="main-content-6" role="main">
     <div class="gtop" role="toolbar" aria-label="Game controls">
       <button class="btn btn-ghost btn-sm" onclick="confirmExit()" id="g-exit-btn" aria-label="Exit game"></button>
       <div class="gstat" role="status" aria-label="Question progress"><span class="sr-only">Question</span>❓ <span id="g-qc" aria-live="polite" dir="ltr">1/10</span></div>
@@ -1322,7 +1325,7 @@ body.text-spacing p,body.text-spacing li,body.text-spacing div,body.text-spacing
 </div>
 
 <div class="screen" id="results">
-  <div class="rwrap" role="main" id="main-content" aria-live="polite">
+  <div class="rwrap" role="main" id="main-content-7" aria-live="polite">
     <div class="r-trophy" id="r-trophy">🏆</div>
     <div class="r-title" id="r-title">Well Done!</div>
     <div class="r-sub" id="r-sub"></div>
@@ -1351,7 +1354,7 @@ body.text-spacing p,body.text-spacing li,body.text-spacing div,body.text-spacing
 </div>
 
 <div class="screen" id="teacher">
-  <div class="teacher-wrap" role="main" id="main-content">
+  <div class="teacher-wrap" role="main" id="main-content-8">
     <div class="teacher-topbar">
       <div class="teacher-logo">Nu<span>mara</span></div>
       <div id="t-condition-badge" class="pilot-condition-badge none">⚠ No condition set</div>
@@ -1361,14 +1364,14 @@ body.text-spacing p,body.text-spacing li,body.text-spacing div,body.text-spacing
       <div style="margin-left:auto;display:flex;gap:7px;flex-wrap:wrap;">
         <button class="btn btn-ghost btn-sm" onclick="exportFullBundle()" id="t-export-btn" style="font-size:12px;">📤 Export data</button>
         <button class="btn btn-ghost btn-sm" onclick="window.print()" id="t-print-btn" style="font-size:12px;">🖨 Print</button>
-        <button class="btn btn-ghost btn-sm" onclick="showScreen('landing')" id="t-exit-btn" style="font-size:12px;">← Exit</button>
+        <button class="btn btn-ghost btn-sm" onclick="openClassroom()" id="t-exit-btn" style="font-size:12px;">← Exit</button>
       </div>
     </div>
     <nav class="t-tabs" style="margin-bottom:18px;" aria-label="Teacher sections" role="tablist">
       <button class="t-tab active" onclick="tTab('overview',this)" id="tt-overview">📊 Overview</button>
       <button class="t-tab" onclick="tTab('students',this)" id="tt-students">👥 Students</button>
       <button class="t-tab" onclick="tTab('reports',this)" id="tt-reports">📋 Reports</button>
-      <button class="t-tab pilot-hide" onclick="tTab('standards',this)" id="tt-standards">📚 Standards</button>
+      <button class="t-tab" onclick="tTab('standards',this)" id="tt-standards">📚 Standards</button>
       <button class="t-tab" onclick="tTab('controls',this)" id="tt-controls">⚙️ Pilot setup</button>
     </nav>
     <div class="t-panel active" id="tp-overview">
@@ -1422,7 +1425,7 @@ body.text-spacing p,body.text-spacing li,body.text-spacing div,body.text-spacing
       <div id="student-cards-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;"></div>
     </div>
     <div class="t-panel" id="tp-reports">
-      <div style="font-size:17px;font-weight:900;margin-bottom:14px;" id="tp-reports-title">Class Reports</div>
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px"><div style="font-size:17px;font-weight:900;" id="tp-reports-title">Class Reports</div><button class="btn btn-teal btn-sm" onclick="exportClassSummary()">Export class summary</button></div>
       <div class="dash-grid">
         <div class="card dash-tile gb"><div class="dash-val" id="r-box-acc">0%</div><div class="dash-lbl" id="r-box-acc-lbl">Box Method Accuracy</div></div>
         <div class="card dash-tile ob"><div class="dash-val" id="r-pp-acc">0%</div><div class="dash-lbl" id="r-pp-acc-lbl">Partial Products Accuracy</div></div>
@@ -1445,6 +1448,15 @@ body.text-spacing p,body.text-spacing li,body.text-spacing div,body.text-spacing
     <div class="t-panel" id="tp-controls">
       <div style="font-size:17px;font-weight:900;margin-bottom:14px;" id="tp-controls-title">Teacher Controls</div>
       <div class="ctrl-grid">
+        <div class="card ctrl-card" id="classroom-setup"><h4>Class setup &amp; assignment</h4>
+          <label for="classroom-select">Existing class</label><select class="inp" id="classroom-select" onchange="selectClassroom(this.value)"></select>
+          <label for="classroom-name">Class name</label><input id="classroom-name" class="inp" placeholder="e.g. Primary 3A" maxlength="48">
+          <label for="classroom-level">Class level</label><select class="inp" id="classroom-level" onchange="renderAssignmentStages()"></select>
+          <label for="classroom-stage">Assigned practice</label><select class="inp" id="classroom-stage"></select>
+          <label for="classroom-algo">Algorithm</label><select class="inp" id="classroom-algo"><option value="both">Both</option><option value="box">Box Method</option><option value="pp">Partial Products</option></select>
+          <label for="classroom-count">Questions</label><select class="inp" id="classroom-count"><option>5</option><option selected>10</option><option>15</option><option>20</option></select>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-primary btn-sm" onclick="saveClassroom()">Save class &amp; assignment</button><button class="btn btn-ghost btn-sm" onclick="newClassroom()">New class</button></div>
+          <p id="classroom-status" role="status" style="margin-top:9px;font-size:12px"></p></div>
         <div class="card ctrl-card">
           <h4 id="ctrl-region-h4">🌍 Region / Language</h4>
           <p id="ctrl-region-desc">Change the language and curriculum for your class</p>
@@ -1478,7 +1490,7 @@ body.text-spacing p,body.text-spacing li,body.text-spacing div,body.text-spacing
         </div>
         <div class="card ctrl-card">
           <h4 id="ctrl-assess-h4">📊 Fixed Assessment</h4>
-          <p id="ctrl-assess-desc" style="font-size:11px;color:var(--muted);margin-bottom:10px;">20-item NERDC-aligned instrument. Identical for every student. Cannot be modified.</p>
+          <p id="ctrl-assess-desc" style="font-size:11px;color:var(--muted);margin-bottom:10px;">Versioned 20-item review forms are selected by the enrolled pupil’s class. Pre/post items stay fixed within each form; these are not validated instruments.</p>
           <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:5px;">Administer to a student</div>
           <div style="display:flex;flex-direction:column;gap:7px;">
             <button class="btn btn-primary btn-sm" onclick="launchFixedAssessment('pre')" id="ctrl-pre-btn">▶ Pre-Assessment</button>
@@ -1491,7 +1503,7 @@ body.text-spacing p,body.text-spacing li,body.text-spacing div,body.text-spacing
         </div>
         <div class="card ctrl-card">
           <h4>📤 Export Research Data</h4>
-          <p style="font-size:11px;color:var(--muted);margin-bottom:10px;">Anonymised. No names in output. Share with your researcher.</p>
+          <p style="font-size:11px;color:var(--muted);margin-bottom:10px;">Pseudonymised pilot records, not guaranteed anonymous. Export only authorised test data.</p>
           <div style="display:flex;flex-direction:column;gap:7px;">
             <button class="btn btn-teal btn-sm" onclick="exportSessionLogs()" style="justify-content:space-between;width:100%;">
               ⬇ Session logs CSV <span class="export-count" id="export-session-count">0</span>
@@ -1522,15 +1534,28 @@ body.text-spacing p,body.text-spacing li,body.text-spacing div,body.text-spacing
         </div>
         <div class="card ctrl-card">
           <h4 id="ctrl-session-h4">🔄 Data</h4>
-          <p style="font-size:11px;color:var(--muted);margin-bottom:10px;">Clear all stored session and assessment records from this device. Use only after exporting.</p>
-          <button class="btn btn-danger btn-sm" onclick="if(confirm(APP.t('resetConfirm')+' This cannot be undone.'))resetClassData()" id="ctrl-reset-btn" style="width:100%;justify-content:center;">⚠ Clear all research data</button>
-          <div style="font-size:10px;color:var(--muted);margin-top:8px;text-align:center;">Export first — this action is permanent</div>
+          <p style="font-size:11px;color:var(--muted);margin-bottom:10px;">Clear the selected classroom activity summary from this browser only. Research records are retained.</p>
+          <button class="btn btn-danger btn-sm" onclick="if(confirm(APP.t('resetConfirm')+' This cannot be undone.'))resetClassData()" id="ctrl-reset-btn" style="width:100%;justify-content:center;">Clear local classroom activity</button>
+          <div style="font-size:10px;color:var(--muted);margin-top:8px;text-align:center;">Export first — classroom summaries are removed permanently.</div>
         </div>
       </div>
     </div>
   </div>
 </div>
 
+<div class="screen" id="researcher"><div class="teacher-wrap" role="main">
+<div class="teacher-topbar"><div class="teacher-logo">Nu<span>mara</span> Researcher</div><button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="showScreen('landing')">← Home</button></div>
+<p style="padding:12px;margin-bottom:14px;border-radius:10px;background:var(--indigo-lt);color:var(--indigo-dk)">Local review only. Do not enter real pupil names or confidential research data. This is not an authenticated research environment.</p>
+<div class="ctrl-grid" id="researcher-cards">
+<div class="card ctrl-card"><h4>Study enrolment &amp; classroom assignment</h4><p>Assign a study code, condition and participant ID to a saved local classroom. Control classrooms cannot launch Numara practice in Classroom mode.</p>
+<label for="study-code">Study code</label><input class="inp" id="study-code" placeholder="e.g. PILOT-01" maxlength="40">
+<label for="study-class">Classroom</label><select class="inp" id="study-class"></select>
+<label for="study-arm">Condition</label><select class="inp" id="study-arm"><option value="intervention">Intervention</option><option value="control">Control</option></select>
+<button class="btn btn-primary btn-sm" style="margin:8px 0" onclick="assignStudyClass()">Assign classroom</button>
+<label for="study-participant">Pupil study ID (not name)</label><input class="inp" id="study-participant" placeholder="e.g. P-001" maxlength="40">
+<button class="btn btn-green btn-sm" style="margin-top:8px" onclick="enrolParticipant()">Register participant</button><div id="study-status" role="status" style="margin-top:9px;font-size:12px"></div><div id="study-roster" style="margin:8px 0;font-size:12px"></div></div>
+<div class="card ctrl-card"><h4>Research event analytics</h4><p>Item and step responses, response times, hints, provisional error indicators and completed sessions.</p><div id="research-event-summary" style="font-size:14px;font-weight:700;margin:12px 0"></div>
+<button class="btn btn-teal btn-sm" onclick="exportResearchEvents()">Download event CSV</button><p style="font-size:11px;color:var(--muted)">Provisional error labels require researcher verification.</p></div></div></div></div>
 <div class="modal-bg" id="exit-modal" style="display:none;">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="exit-modal-title">
     <h2 id="exit-modal-title">Exit Practice?</h2>
@@ -2773,6 +2798,9 @@ const LANGS = {
 };
 
 // ── CURRICULUM FRAMEWORKS ──
+LANGS['en-GB']={...LANGS.en,name:'English (UK)',native:'British English',flag:'🇬🇧',ui:{...LANGS.en.ui}};
+for(const [key,value] of Object.entries(LANGS['en-GB'].ui)){if(typeof value==='string')LANGS['en-GB'].ui[key]=value.replace(/\bColor\b/g,'Colour').replace(/\bcolor\b/g,'colour').replace(/\bcolors\b/g,'colours').replace(/\banonymized\b/gi,'pseudonymised').replace(/\bpersonalized\b/gi,'personalised').replace(/\borganize\b/gi,'organise').replace(/\bCenter\b/g,'Centre').replace(/\bcenter\b/g,'centre').replace(/\bPractice Mode\b/g,'Practice Mode');}
+LANGS['en-GB'].ui.student='Pupil';
 const CURRICULA = {
 
   // ── NORTH AMERICA ──────────────────────────────────────────────
@@ -2912,15 +2940,20 @@ const CURRICULA = {
   ]},
 
   nerdc: { name:'NERDC (Nigeria)', countries:'Nigeria', flag:'🇳🇬', continent:'Africa', stages:[
-    {lbl:'Primary 4 — Stage 1',n1:[2,9],   n2:[11,99],  t:60, std:'Prim.4 Math'},
-    {lbl:'Primary 5 — Stage 2',n1:[11,49], n2:[11,49],  t:75, std:'Prim.5 Math'},
-    {lbl:'Primary 6 — Stage 3',n1:[11,99], n2:[11,99],  t:90, std:'Prim.6 Math'},
-    {lbl:'JSS 1 — Stage 4',    n1:[100,499],n2:[11,99], t:120,std:'JSS1 Math'},
+    {lbl:'Primary 2 — Equal groups',level:'Primary 2',n1:[2,5],n2:[2,9],t:60,std:'NERDC P2 · repeated addition'},
+    {lbl:'Primary 3 — Multiplication facts',level:'Primary 3',n1:[1,9],n2:[1,9],t:60,std:'NERDC P3 · multiplication table'},
+    {lbl:'Primary 3 — Two digits × one digit',level:'Primary 3',n1:[11,99],n2:[2,9],t:90,std:'NERDC P3 · 2-digit × 1-digit'},
+    {lbl:'Primary 4 — Two-digit multiplier',level:'Primary 4',n1:[11,99],n2:[10,50],t:120,std:'NERDC P4 · whole-number multiplication'},
+    {lbl:'Primary 4 — Expanded numbers',level:'Primary 4',n1:[100,999],n2:[10,50],t:180,std:'NERDC P4 · whole-number multiplication'},
+    {lbl:'Primary 5 — Building towards 3 × 3 digits',level:'Primary 5',n1:[100,999],n2:[11,99],t:180,std:'NERDC P5 · scaffolded 3-digit multiplication'},
+    {lbl:'Primary 5 — Three digits × three digits',level:'Primary 5',n1:[100,999],n2:[100,999],t:240,std:'NERDC P5 · 3-digit × 3-digit'},
+    {lbl:'Primary 6 — Three-digit multiplication',level:'Primary 6',n1:[100,999],n2:[100,999],t:240,std:'NERDC P6 · 3-digit × 3-digit'},
   ], standards:[
-    {code:'NERDC Prim 4',title:'Primary 4 Mathematics',desc:'Multiplication of numbers up to 3 digits by 2 digits using place value and expanded form.'},
-    {code:'NERDC Prim 5',title:'Primary 5 Mathematics',desc:'Multiplication of numbers up to 4 digits by 2 digits; understanding of the distributive property.'},
-    {code:'NERDC Prim 6',title:'Primary 6 Mathematics',desc:'Multiplication of large numbers; use of alternative strategies including partial products.'},
-    {code:'NERDC JSS 1',title:'Junior Secondary School 1',desc:'Operations on whole numbers including efficient multiplication of large numbers.'},
+    {code:'NERDC P2',title:'Primary 2',desc:'Use equal groups and repeated addition to understand multiplication.'},
+    {code:'NERDC P3',title:'Primary 3',desc:'Multiplication facts and two-digit by single-digit whole numbers; the full syllabus also includes three factors.'},
+    {code:'NERDC P4',title:'Primary 4',desc:'Whole-number multiplication with a two-digit multiplier up to 50; decimals are outside this release.'},
+    {code:'NERDC P5',title:'Primary 5',desc:'Three-digit by three-digit multiplication with scaffolded preparation.'},
+    {code:'NERDC P6',title:'Primary 6',desc:'Three-digit by three-digit multiplication and contextual application; fraction and decimal topics are not yet covered.'},
   ]},
 
   cbc_ke: { name:'CBC (Kenya / East Africa)', countries:'Kenya, Tanzania, Uganda', flag:'🇰🇪', continent:'Africa', stages:[
@@ -3055,8 +3088,10 @@ const GRADE_LABELS = {
 
 /* ─ APP STATE ─ */
 const APP = {
-  lang: 'en',
-  curriculum: 'ccss',
+  lang: 'en-GB',
+  curriculum: 'nerdc',
+  mode: 'independent',
+  selectedClass: '',
   numFormat: 'us',
   gradeLabel: 'grade',
   sound: true,
@@ -3117,7 +3152,8 @@ let simStudents=[],simInterval=null,classLog=[],classErrPatterns={};
 /* ─ SCREEN ─ */
 function showScreen(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
+  const screen=document.getElementById(id);screen.classList.add('active');
+  const main=screen.querySelector('[role="main"]')||screen; if(!main.id)main.id=id+'-main';const skip=document.getElementById('skip-link');if(skip)skip.setAttribute('href','#'+main.id);
   window.scrollTo(0,0);
 }
 
@@ -3229,7 +3265,7 @@ document.addEventListener('keydown', e=>{
 // ── Accessible box grid (HTML table) ──
 function buildAccessibleBox(pv1,pv2,solvedMap,activeIdx){
   const CC=['bc1','bc2','bc3','bc4'];
-  const prob=`${APP.fmtNum(APP.G.n1)} × ${APP.fmtNum(APP.G.n2)}`;
+  const prob=`${APP.fmtNum(pv1.reduce((a,b)=>a+b,0))} × ${APP.fmtNum(pv2.reduce((a,b)=>a+b,0))}`;
   const tCalc=APP.t('calculate')||'×';
   const tEq=APP.t('equals')||'=';
   const tEnter=APP.t('yourAnswer')||'?';
@@ -3577,14 +3613,14 @@ function showGradeLblOverride(){
   if(p){ p.style.display=p.style.display==='none'?'block':'none'; }
 }
 
-let selLang='en', selCurr='nerdc', selNumFmt='us', selGradeLbl='primary';
+let selLang='en-GB', selCurr='nerdc', selNumFmt='us', selGradeLbl='primary';
 function selectLang(k,el){ selLang=k; document.querySelectorAll('.lang-card').forEach(e=>e.classList.remove('selected')); el.classList.add('selected'); }
 function selectCurr(k,el){ selCurr=k; document.querySelectorAll('.curr-card').forEach(e=>e.classList.remove('selected')); el.classList.add('selected'); }
 function selectNumFmt(k,el){ selNumFmt=k; document.querySelectorAll('.nf-opt').forEach(e=>e.classList.remove('selected')); el.classList.add('selected'); /* reselect grade label */ document.querySelectorAll('#grade-lbl-options .nf-opt').forEach((e,i)=>{ if(Object.keys(GRADE_LABELS)[i]===selGradeLbl) e.classList.add('selected'); }); }
 function selectGradeLabel(k,el){ selGradeLbl=k; document.querySelectorAll('#grade-lbl-options .nf-opt').forEach(e=>e.classList.remove('selected')); el.classList.add('selected'); }
 
 function confirmRegion(){
-  APP.lang=selLang; APP.curriculum=selCurr; APP.numFormat=selNumFmt; APP.gradeLabel=selGradeLbl;
+  APP.lang=selLang; APP.curriculum=selCurr; APP.selectedClass=''; APP.numFormat=selNumFmt; APP.gradeLabel=selGradeLbl;
   const lang=LANGS[APP.lang];
   if(lang.rtl){ document.documentElement.dir='rtl'; }
   else { document.documentElement.dir='ltr'; }
@@ -3809,18 +3845,19 @@ function el(id,txt){ const e=document.getElementById(id); if(e) e.textContent=tx
 function renderDiffButtons(containerId){
   const el=document.getElementById(containerId); if(!el) return;
   const stages=APP.getStages();
-  el.innerHTML=stages.map((s,i)=>`<button class="dpill${i===0?' active':''}" onclick="setOpt(this,'diff',${i})">${s.lbl}</button>`).join('');
+  const allowed=allowedClassIndices();
+  el.innerHTML=allowed.map(i=>`<button class="dpill${i===currentClassStageIndex()?' active':''}" onclick="setOpt(this,'diff',${i})" ${APP.mode==='classroom'?'disabled':''}>${stages[i].lbl}</button>`).join('');
 }
 function renderProgStages(){
   const el=document.getElementById('prog-stages'); if(!el) return;
   const cols=['#22c55e','#f59e0b','#f97316','#ef4444'];
-  el.innerHTML=APP.getStages().map((s,i)=>`
-    <div class="card stage-card" style="border-left-color:${cols[i]};">
-      <div class="stage-lbl" style="color:${cols[i]};">${s.lbl}</div>
+  el.innerHTML=allowedClassIndices().map(i=>{const s=APP.getStages()[i];return `
+    <div class="card stage-card" style="border-left-color:${cols[i%cols.length]};">
+      <div class="stage-lbl" style="color:${cols[i%cols.length]};">${s.lbl}</div>
       <div class="std-badge">${s.std}</div>
-      <div class="stage-ex" style="font-size:11px;color:var(--muted);" dir="ltr">${i===0?'3×24':i===1?'23×47':i===2?'234×16':'342×167'}</div>
+      <div class="stage-ex" style="font-size:11px;color:var(--muted);" dir="ltr">${s.n1[0]} × ${s.n2[0]}</div>
     </div>
-  `).join('');
+  `;}).join('');
 }
 function renderTeacherStandards(){
   const sg=document.getElementById('standards-grid'); if(!sg) return;
@@ -3920,6 +3957,7 @@ function shTab(tab,btn){
   if(tab==='progress') renderProgress();
   if(tab==='tools'){ renderFactTable('fact-table-container'); genDemo(); }
   if(tab==='coop') renderCoopPlayerNames();
+  if(tab==='reasoning')newReasoningTask();
   // Announce tab change to screen reader
   announce(btn.textContent.replace(/[^\w\s]/g,'').trim(),'polite');
 }
@@ -3938,7 +3976,7 @@ function renderProgress(){
     <div class="stat-tile card"><div class="stat-val" dir="ltr">${APP.fmtNum(s.bestScore||0)}</div><div class="stat-lbl">${APP.t('score')}</div></div>
   `;
   const stages=APP.getStages();
-  document.getElementById('skill-bars').innerHTML=stages.map((st,i)=>{
+  document.getElementById('skill-bars').innerHTML=allowedClassIndices().map(i=>{const st=stages[i];
     const a=s.stageAccuracy?.[i];
     const pct=a!==null&&a!==undefined?a:0;
     const col=pct>=80?'var(--green)':pct>=60?'var(--yellow)':'var(--red)';
@@ -3954,7 +3992,7 @@ function renderProgress(){
   document.getElementById('hist-list').innerHTML=sessions.length?
     [...sessions].reverse().slice(0,10).map(ses=>`
       <div class="hist-row"><div class="hist-dot ${ses.acc>=60?'ok':'no'}"></div>
-      <div style="flex:1"><div style="font-size:12px;font-weight:800;">${ses.diff} · ${ses.algo==='box'?APP.t('boxMethod'):APP.t('partialProducts')}</div>
+      <div style="flex:1"><div style="font-size:12px;font-weight:800;">${ses.diff} · ${ses.algo==='box'?APP.t('boxMethod'):ses.algo==='both'?APP.t('both'):APP.t('partialProducts')}</div>
       <div style="font-size:10px;color:var(--muted);" dir="ltr">${ses.correct}/${ses.total} · ${ses.acc}% · ${APP.t('score')}: ${APP.fmtNum(ses.score)}</div></div>
       <div style="font-size:10px;color:var(--muted);" dir="ltr">${ses.date}</div></div>`).join(''):
     `<div style="color:var(--muted);text-align:center;padding:16px;font-size:13px;">${APP.t('noSessions')}</div>`;
@@ -3983,7 +4021,7 @@ function toggleFactRef(){
 let demoAlgo='box';
 function setDemoAlgo(a,btn){ demoAlgo=a; document.querySelectorAll('#panel-tools .dpill').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); genDemo(); }
 function genDemo(){
-  const n1=rand(12,49),n2=rand(11,39);
+  const [n1,n2]=freshTutProblem();
   const el=document.getElementById('demo-area'); if(!el) return;
   const pv1=placeVals(n1),pv2=placeVals(n2);
   if(demoAlgo==='box'){
@@ -4022,7 +4060,7 @@ function buildFullBox(pv1,pv2,n1,n2){
 let BN1=34,BN2=26,BCOLS=[30,4],BROWS=[20,6],BCELLS=[],BTOTAL=0;
 const BIDX=[[0,2],[1,3]];
 let bStep=0,bSolved=BCELLS.map(()=>false),bHintUsed=false;
-const B_STEPS=7;
+let B_STEPS=7;
 
 // PP tutorial — also randomised
 let PN1=42,PN2=37,PP_ROWS_TUT=[];
@@ -4035,9 +4073,8 @@ const TUT_PROBLEMS=[
 ];
 
 function freshTutProblem(){
-  // Pick a random problem not recently used
-  const pair = TUT_PROBLEMS[Math.floor(Math.random()*TUT_PROBLEMS.length)];
-  return [pair[0], pair[1]];
+  const stage=currentClassStage();
+  return [rand(stage.n1[0],stage.n1[1]),rand(stage.n2[0],stage.n2[1])];
 }
 
 function buildTutBCells(n1,n2){
@@ -4053,17 +4090,18 @@ function buildTutBCells(n1,n2){
 }
 
 function startTut(type){
+  if(!canLearn())return;
   if(type==='box'){
     [BN1,BN2]=freshTutProblem();
     const pv1=placeVals(BN1), pv2=placeVals(BN2);
     BCOLS=pv1; BROWS=pv2;
     BCELLS=buildTutBCells(BN1,BN2);
-    BTOTAL=BCELLS.reduce((a,c)=>a+c.val,0);
+    BTOTAL=BCELLS.reduce((a,c)=>a+c.val,0); B_STEPS=BCELLS.length+3;
     bStep=0; bSolved=BCELLS.map(()=>false); bHintUsed=false;
     renderBStep(); showScreen('tut-box');
   } else {
     [PN1,PN2]=freshTutProblem();
-    PP_ROWS_TUT=buildTutBCells(PN1,PN2);
+    PP_ROWS_TUT=buildTutBCells(PN1,PN2); PP_STEPS=PP_ROWS_TUT.length+3;
     ppStep=0; ppSolved=PP_ROWS_TUT.map(()=>false); ppHintUsed=false;
     renderPPStep(); showScreen('tut-pp');
   }
@@ -4086,12 +4124,12 @@ function renderBStep(){
     <button class="btn btn-green" onclick="bNext()">${t('continue')}</button>`;
   } else if(bStep===1){
     html=`<div class="step-hdr"><div class="step-badge g">2</div><h2 class="g">${t('tutBoxStep2')}</h2></div>
-    <div class="step-body">${t('splitByPlaceValue')}<br><ul style="list-style:disc;padding-left:16px;margin:6px 0;" dir="ltr"><li>${APP.fmtNum(BN1)} = ${APP.fmtNum(BCOLS[0])} + ${APP.fmtNum(BCOLS[1])}</li><li>${APP.fmtNum(BN2)} = ${APP.fmtNum(BROWS[0])} + ${APP.fmtNum(BROWS[1])}</li></ul>${t('fillEveryCell')}</div>
+    <div class="step-body">${t('splitByPlaceValue')}<br><ul style="list-style:disc;padding-left:16px;margin:6px 0;" dir="ltr"><li>${APP.fmtNum(BN1)} = ${BCOLS.map(v=>APP.fmtNum(v)).join(' + ')}</li><li>${APP.fmtNum(BN2)} = ${BROWS.map(v=>APP.fmtNum(v)).join(' + ')}</li></ul>${t('fillEveryCell')}</div>
     ${buildBGrid(-1)}
     <button class="btn btn-green" style="margin-top:10px;" onclick="bNext()">${t('continue')}</button>`;
-  } else if(bStep>=2&&bStep<=5){
+  } else if(bStep>=2&&bStep<BCELLS.length+2){
     const ci=bStep-2, cell=BCELLS[ci];
-    html=`<div class="step-hdr"><div class="step-badge g">${bStep+1}</div><h2 class="g">${t('stepTitle2')} ${ci+2}: ${namesBox[ci]}</h2></div>
+    html=`<div class="step-hdr"><div class="step-badge g">${bStep+1}</div><h2 class="g">${t('stepTitle2')} ${ci+1}: ${cell.eq}</h2></div>
     <div class="step-body">${t('calculate')} <strong dir="ltr">${cell.eq}</strong></div>
     ${buildBGrid(ci)}
     <div class="prompt"><span>💡</span> <span dir="ltr">${t('whatIs')} ${cell.eq} ${t('equals')}</span></div>
@@ -4103,10 +4141,10 @@ function renderBStep(){
       <button class="btn btn-green btn-sm" onclick="checkBCell(${ci})">${t('check')}</button>
     </div>
     <div class="fb" id="b-fb"></div>`;
-  } else if(bStep===6){
-    html=`<div class="step-hdr"><div class="step-badge g">7</div><h2 class="g">${t('tutBoxStep6')}</h2></div>
+  } else if(bStep===BCELLS.length+2){
+    html=`<div class="step-hdr"><div class="step-badge g">${bStep+1}</div><h2 class="g">${t('tutBoxStep6')}</h2></div>
     <div class="step-body">${t('finalQ')}</div>
-    ${buildBGrid(4)}
+    ${buildBGrid(BCELLS.length)}
     <div class="prompt"><span>💡</span> <span dir="ltr">${BCELLS.map(c=>APP.fmtNum(c.val)).join(' + ')} = ?</span></div>
     <div class="ans-row">
       <input class="tut-inp" id="b-tot" type="number" placeholder="${t('totalAnswer')}" onkeydown="if(event.key==='Enter')checkBTotal()">
@@ -4120,8 +4158,8 @@ function renderBStep(){
 function buildBGrid(activeCell){
   // Build solved map for unified builder
   const solvedMap={};
-  BCELLS.forEach((cell,i)=>{ if(bSolved[i]||(activeCell===4)) solvedMap[`${cell.col}_${cell.row}`]=true; });
-  const activeIdx=(activeCell>=0&&activeCell<4)?activeCell:-1;
+  BCELLS.forEach((cell,i)=>{ if(bSolved[i]||(activeCell===BCELLS.length)) solvedMap[`${cell.col}_${cell.row}`]=true; });
+  const activeIdx=(activeCell>=0&&activeCell<BCELLS.length)?activeCell:-1;
   return buildBox(BCOLS,BROWS,solvedMap,activeIdx,BN1,BN2);
 }
 
@@ -4174,7 +4212,7 @@ function bNext(){
 ══════════════════════════════════════════════ */
 // PP tutorial vars are now set dynamically in startTut()
 let ppStep=0,ppSolved=PP_ROWS_TUT.map(()=>false),ppHintUsed=false;
-const PP_STEPS=7;
+let PP_STEPS=7;
 
 function renderPPStep(){
   const n=ppStep+1;
@@ -4198,9 +4236,9 @@ function renderPPStep(){
     <div class="step-body">${t('splitByPlaceValue')}<br><ul style="list-style:disc;padding-left:16px;margin:6px 0;" dir="ltr"><li>${APP.fmtNum(PN1)} = ${breakdown1}</li><li>${APP.fmtNum(PN2)} = ${breakdown2}</li></ul>${t('multiplyEveryPair')}</div>
     ${buildPPList(-1)}
     <button class="btn btn-orange" style="margin-top:10px;" onclick="ppNext()">${t('continue')}</button>`;
-  } else if(ppStep>=2&&ppStep<=5){
+  } else if(ppStep>=2&&ppStep<PP_ROWS.length+2){
     const ri=ppStep-2,row=PP_ROWS[ri];
-    html=`<div class="step-hdr"><div class="step-badge o">${ppStep+1}</div><h2 class="o">${t('stepTitle2')} ${ri+2}: ${namesPP[ri]}</h2></div>
+    html=`<div class="step-hdr"><div class="step-badge o">${ppStep+1}</div><h2 class="o">${t('stepTitle2')} ${ri+1}: ${row.eq}</h2></div>
     <div class="step-body">${t('calculate')} <strong dir="ltr">${row.eq}</strong></div>
     ${buildPPList(ri)}
     <div class="prompt"><span>💡</span> <span dir="ltr">${t('whatIs')} ${row.eq} ${t('equals')}</span></div>
@@ -4212,10 +4250,10 @@ function renderPPStep(){
       <button class="btn btn-orange btn-sm" onclick="checkPPRow(${ri})">${t('check')}</button>
     </div>
     <div class="fb" id="pp-fb"></div>`;
-  } else if(ppStep===6){
-    html=`<div class="step-hdr"><div class="step-badge o">7</div><h2 class="o">${t('addAll')}</h2></div>
+  } else if(ppStep===PP_ROWS.length+2){
+    html=`<div class="step-hdr"><div class="step-badge o">${ppStep+1}</div><h2 class="o">${t('addAll')}</h2></div>
     <div class="step-body">${t('finalQ')}</div>
-    ${buildPPList(4)}
+    ${buildPPList(PP_ROWS.length)}
     <div class="prompt"><span>💡</span> <span dir="ltr">${PP_ROWS.map(r=>APP.fmtNum(r.val)).join(' + ')} = ?</span></div>
     <div class="ans-row">
       <input class="tut-inp of" id="pp-tot" type="number" placeholder="${t('totalAnswer')}" onkeydown="if(event.key==='Enter')checkPPTotal()">
@@ -4233,12 +4271,12 @@ function buildPPList(activeRow){
   let html=`<div class="pp-wrap"><div class="prob-title o" style="font-size:20px;" dir="ltr">${APP.fmtNum(PN1)} × ${APP.fmtNum(PN2)}</div>
   <div class="prob-expand" dir="ltr">${expandText}</div>`;
   PP_ROWS.forEach((row,ri)=>{
-    const isSolved=ppSolved[ri]||(activeRow===4),isActive=activeRow===ri,isInactive=!ppSolved[ri]&&activeRow>=0&&activeRow<4&&activeRow!==ri;
+    const isSolved=ppSolved[ri]||(activeRow===PP_ROWS.length),isActive=activeRow===ri,isInactive=!ppSolved[ri]&&activeRow>=0&&activeRow<PP_ROWS.length&&activeRow!==ri;
     html+=`<div class="pp-row-item ${row.rc}${isActive?' active-r':''}${isInactive?' inactive-r':''}">
       <div class="pp-lbl-row"><div class="pp-num">${ri+1}</div><div class="pp-eq-lbl" dir="ltr">${row.eq} =</div></div>
       <div class="pp-val-disp" dir="ltr">${isSolved?APP.fmtNum(row.val):'?'}</div></div>`;
   });
-  if(activeRow===4) html+=`<div class="pp-total-row"><span style="font-size:12px;font-weight:800;color:var(--muted);" dir="ltr">${PP_ROWS.map(r=>APP.fmtNum(r.val)).join(' + ')} =</span><span style="font-family:'Fredoka One',cursive;font-size:20px;color:#c2410c">?</span></div>`;
+  if(activeRow===PP_ROWS.length) html+=`<div class="pp-total-row"><span style="font-size:12px;font-weight:800;color:var(--muted);" dir="ltr">${PP_ROWS.map(r=>APP.fmtNum(r.val)).join(' + ')} =</span><span style="font-family:'Fredoka One',cursive;font-size:20px;color:#c2410c">?</span></div>`;
   html+=`</div>`;return html;
 }
 
@@ -4292,8 +4330,10 @@ function ppNext(){
    GAME ENGINE
 ══════════════════════════════════════════════ */
 function startGame(){
+  if(!canLearn())return;
+  if(APP.mode==='classroom')applyClassAssignment();
   const stages=APP.getStages();
-  const si=Math.min(APP.opts.diff||0, stages.length-1);
+  const si=currentClassStageIndex();
   const stage=stages[si];
   const G=APP.G={
     q:0,totalQ:APP.opts.qcount||10,
@@ -4316,8 +4356,10 @@ function startGame(){
 }
 
 function startCoopGame(){
+  if(!canLearn()||currentJoinedClass?.study)return;
+  if(APP.mode==='classroom')applyClassAssignment();
   const stages=APP.getStages();
-  const si=Math.min(APP.opts.diff||0,stages.length-1);
+  const si=currentClassStageIndex();
   const n=APP.opts.coopPlayers||3;
   const names=Array.from({length:n},(_,i)=>document.getElementById('coop-name-'+i)?.value||'Player '+(i+1));
   const mode=APP.opts.coopMode||'turns';
@@ -4360,6 +4402,7 @@ function nextQ(){
   const G=APP.G;
   if(G.q>=G.totalQ){endGame();return;}
   G.q++;
+  G.itemStart=Date.now();G.stepStart=G.itemStart;G.stepAttempt=0;G.finalAttempt=0;G.events=G.events||[];G.sessionId=G.sessionId||makeId();
   const stage=G.stage;
   G.n1=rand(stage.n1[0],stage.n1[1]);
   G.n2=rand(stage.n2[0],stage.n2[1]);
@@ -4389,7 +4432,7 @@ function nextQ(){
 function buildGameSteps(){
   const G=APP.G,pv1=placeVals(G.n1),pv2=placeVals(G.n2);
   G.steps=[];G.stepIdx=0;G.stepSolved=[];
-  pv1.forEach(a=>pv2.forEach(b=>{G.steps.push({a,b,val:a*b});G.stepSolved.push(false);}));
+  pv2.forEach(b=>pv1.forEach(a=>{G.steps.push({a,b,val:a*b});G.stepSolved.push(false);}));
 }
 
 function renderGameStep(){
@@ -4420,7 +4463,7 @@ function renderGameStep(){
 function buildGameBox(){
   const G=APP.G,pv1=placeVals(G.n1),pv2=placeVals(G.n2);
   const solvedMap={};
-  let idx=0; pv1.forEach(a=>pv2.forEach(b=>{ if(G.stepSolved[idx]) solvedMap[`${a}_${b}`]=true; idx++; }));
+  G.steps.forEach((s,i)=>{if(G.stepSolved[i])solvedMap[`${s.a}_${s.b}`]=true;});
   // Show format chooser only for box algo
   const fc=document.getElementById('g-box-fmt-chooser');
   if(fc) fc.style.display='flex';
@@ -4429,6 +4472,7 @@ function buildGameBox(){
 
 function buildGamePP(){
   const G=APP.G;
+  const fc=document.getElementById('g-box-fmt-chooser');if(fc)fc.style.display='none';
   return buildAccessiblePP(G.steps, G.stepIdx, G.stepSolved);
 }
 
@@ -4446,6 +4490,7 @@ function toggleGameHint(){
   if(btn) btn.setAttribute('aria-expanded', open?'true':'false');
   if(open){
     APP.G.hintUsed=true; APP.G.hintThisSession=true;
+    recordGameEvent('hint',null,null,{step_index:APP.G.stepIdx+1,hint_level:1});
     announce(box.textContent,'polite');
     ttsSpeak(box.textContent);
   }
@@ -4459,13 +4504,14 @@ function checkStep(){
   const s=G.steps[G.stepIdx];
   G.locked=true;
   const q=G.q;
+  recordGameEvent('step',val,s.val,{partial_a:s.a,partial_b:s.b,step_index:G.stepIdx+1,attempt:++G.stepAttempt,response_time_ms:Date.now()-G.stepStart});
   if(val===s.val){
     inp.classList.add('ok');
     const msg=`${APP.t('correct').split('!')[0]}! ${APP.fmtNum(s.a)} × ${APP.fmtNum(s.b)} = ${APP.fmtNum(s.val)}`;
     sfb.textContent=msg; sfb.className='sfb ok';
     announce(msg,'assertive');
     ttsSpeak(msg);
-    G.stepSolved[G.stepIdx]=true;G.stepIdx++;beep(true);
+    G.stepSolved[G.stepIdx]=true;G.stepIdx++;G.stepAttempt=0;G.stepStart=Date.now();beep(true);
     document.getElementById('g-hint-btn').setAttribute('aria-expanded','false');
     document.getElementById('g-analysis').classList.remove('show');
     document.getElementById('g-hint-box').classList.remove('show');
@@ -4511,6 +4557,7 @@ function submitFinal(){
   if(isNaN(val)){inp.classList.add('shk');setTimeout(()=>inp.classList.remove('shk'),320);return;}
   G.locked=true; const q=G.q;
   const total=G.steps.reduce((a,s)=>a+s.val,0);
+  recordGameEvent('final',val,total,{step_index:G.steps.length+1,attempt:++G.finalAttempt,response_time_ms:Date.now()-G.itemStart});
   if(val===total){
     G.questionDone=true;clearGTimer();
     G.correct++;G.streak++;if(G.streak>G.bestStreak)G.bestStreak=G.streak;
@@ -4572,6 +4619,7 @@ function timeOut(){
   const G=APP.G,total=G.steps.reduce((a,s)=>a+s.val,0);
   if(G.questionDone)return;
   G.questionDone=true;G.locked=true;const q=G.q;
+  recordGameEvent('timeout',null,total,{response_time_ms:Date.now()-G.itemStart});
   G.skillData[G.algo].total++;
   if(G.isCoop&&APP.coopState){const cs=APP.coopState;cs.teamStreak=0;cs.currentPlayer=(cs.currentPlayer+1)%cs.players.length;renderCoopBar();}
   G.streak=0;renderSdots();
@@ -4612,8 +4660,9 @@ function endGame(){
     // Stage accuracy
     if(!s.stageAccuracy)s.stageAccuracy=APP.getStages().map(()=>null);
     if(!s.stageAttempts)s.stageAttempts=APP.getStages().map(()=>0);
-    const old=s.stageAccuracy[G.stageIdx];
-    s.stageAccuracy[G.stageIdx]=old===null||old===undefined?acc:Math.round((old+acc)/2);
+    s.stageCounts=s.stageCounts||{};
+    const counts=s.stageCounts[G.stageIdx]||{correct:0,total:0};counts.correct+=G.correct;counts.total+=G.totalQ;s.stageCounts[G.stageIdx]=counts;
+    s.stageAccuracy[G.stageIdx]=counts.total?Math.round(100*counts.correct/counts.total):null;
     s.stageAttempts[G.stageIdx]=(s.stageAttempts[G.stageIdx]||0)+1;
     s.sessions=s.sessions||[];
     s.sessions.push({diff:G.stage.lbl,algo:G.gameAlgo,correct:G.correct,total:G.totalQ,acc,score:G.score,date:new Date().toLocaleDateString()});
@@ -4893,7 +4942,7 @@ function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
 function placeVals(n){return String(n).split('').map((d,i,arr)=>parseInt(d)*Math.pow(10,arr.length-1-i)).filter(v=>v>0);}
 function animCard(id){const e=document.getElementById(id);if(!e)return;e.classList.remove('su');void e.offsetWidth;e.classList.add('su');}
 function confirmExit(){document.getElementById('exit-modal').style.display='flex';}
-function doExit(){clearGTimer();APP.G.questionDone=true;APP.G.locked=true;document.getElementById('exit-modal').style.display='none';showScreen('student-home');}
+function doExit(){clearGTimer();recordGameEvent('session_abandoned',null,null,{questions_started:APP.G.q});APP.G.questionDone=true;APP.G.locked=true;document.getElementById('exit-modal').style.display='none';showScreen('student-home');}
 
 /* ── INIT ── */
 initRegionSelect();
@@ -4907,7 +4956,7 @@ initLogin();
 
 (function initSmartDefault(){
   // Set Nigeria + NERDC + English as defaults
-  var defaultLang = 'en';
+  var defaultLang = 'en-GB';
   var defaultCurr = 'nerdc';
   var defaultFmt  = 'us';
 
@@ -5039,6 +5088,7 @@ initLogin();
   // ── Pick curriculum ──
   window.pickAdvCurr = function(k){
     selCurr = k;
+    if(k==='nerdc' && (selLang==='en'||selLang==='en-GB')){selLang='en-GB';buildLangList();}
     buildCurrList();
   };
 
@@ -5116,15 +5166,19 @@ function pilotId(){
 
 // Session logging — hooked into endGame
 function logResearchSession(G, student){
-  if(!PILOT.isConfigured) return;
-  const anonId = student ? anonymiseId(student.name, pilotId()) : 'GUEST';
+  if(!student?.research)return;
+  const research=student.research;
+  const anonId=research.participant;
   const entry = {
     ts: new Date().toISOString(),
-    pilot_id: pilotId(),
-    condition: PILOT.condition,
-    school: PILOT.school,
-    class_label: PILOT.classLabel,
-    teacher_id: PILOT.teacherId,
+    pilot_id: research.study,
+    condition: research.condition,
+    school: '',
+    class_label: research.classLevel,
+    teacher_id: '',
+    classroom_code:student.code,
+    session_id:G.sessionId,
+    event_count:(G.events||[]).length,
     anon_id: anonId,
     stage: G.stage ? G.stage.lbl : '',
     std_code: G.stage ? G.stage.std : '',
@@ -5135,7 +5189,7 @@ function logResearchSession(G, student){
     score: G.score || 0,
     best_streak: G.bestStreak || 0,
     hint_used: G.hintThisSession ? 1 : 0,
-    app_version: 'Numara-Phase0-v1.0.1',
+    app_version: 'Numara-Review-v2.0',
     xp_earned: G.xpEarned || 0,
     box_correct: (G.skillData && G.skillData.box) ? G.skillData.box.correct : 0,
     box_total: (G.skillData && G.skillData.box) ? G.skillData.box.total : 0,
@@ -5154,7 +5208,7 @@ endGame = function(){
   if(G.sessionRecorded)return;
   G.sessionRecorded=true;
   _origEndGame.apply(this, arguments);
-  if(student && student.code!=='GUEST') logResearchSession(G,student);
+  if(student && student.research && !G.isCoop){ recordGameEvent('session_completed',null,null,{questions_completed:G.q,questions_correct:G.correct});logResearchSession(G,student);}
 };
 
 // ── CONDITION TAGGING ──
@@ -5297,10 +5351,11 @@ function finishAssessment(){
   });
   var record = {
     ts: new Date().toISOString(), start_ts: ASSESS.startTs,
-    type: ASSESS.type, pilot_id: pilotId(),
-    app_version: 'Numara-Phase0-v1.0.1',
-    condition: PILOT.condition, school: PILOT.school,
-    class_label: PILOT.classLabel, teacher_id: PILOT.teacherId,
+    type: ASSESS.type, pilot_id: ASSESS.context.study,
+    instrument_version:ASSESS.context.instrument,
+    app_version: 'Numara-Review-v2.0',
+    condition: ASSESS.context.condition, school: '',
+    class_label: ASSESS.context.classLevel, teacher_id: '',
     anon_id: ASSESS.anonId,
     total_items: total, total_correct: correct, accuracy_pct: acc,
     p4_correct: byBand['P4'] ? byBand['P4'].correct : null,
@@ -5331,9 +5386,9 @@ function finishAssessment(){
 // ── CSV EXPORT ──
 function toCSV(rows){
   if(!rows.length) return '';
-  var headers = Object.keys(rows[0]);
+  var headers = [...new Set(rows.flatMap(row=>Object.keys(row)))];
   function esc(v){
-    var s=String(v==null?'':v);
+    var s=String(v==null?'':v); if(typeof v==='string' && /^[=+\-@\t\r]/.test(s))s="'"+s;
     return (s.indexOf(',')>=0||s.indexOf('"')>=0||s.indexOf('\n')>=0) ? '"'+s.replace(/"/g,'""')+'"' : s;
   }
   return [headers.join(',')].concat(rows.map(function(r){return headers.map(function(h){return esc(r[h]);}).join(',');})).join('\n');
@@ -5367,9 +5422,10 @@ function exportFullBundle(){
   var sessions=APP.store.get('research_sessions')||[];
   var assessments=APP.store.get('research_assessments')||[];
   var bundle={
-    setup:{export_ts:new Date().toISOString(),pilot_id:pilotId(),condition:PILOT.condition,school:PILOT.school,class_label:PILOT.classLabel,teacher_id:PILOT.teacherId,session_count:sessions.length,assess_count:assessments.length,app_version:'Numara-Phase0-v1.0.1',curriculum:'NERDC Nigeria'},
+    setup:{export_ts:new Date().toISOString(),scope:'local_review',app_version:'Numara-Review-v2.0',session_count:sessions.length,assess_count:assessments.length,studies:allClasses().filter(c=>c.study).map(c=>({study:c.study,classroom_code:c.code,class_level:c.level,condition:c.condition,curriculum:c.curriculum}))},
     sessions:sessions,
-    assessments:assessments
+    assessments:assessments,
+    events:APP.store.get('research_events_v2')||[]
   };
   var blob=new Blob([JSON.stringify(bundle,null,2)],{type:'application/json'});
   var url=URL.createObjectURL(blob);
@@ -5499,15 +5555,137 @@ function setExtTime(val){
   var b=document.getElementById('g-timer-ext-badge');
   if(b){var m=APP.extTimeMult;if(m>1){b.style.display='inline';b.textContent=m===999?'∞':'×'+m;}else b.style.display='none';}
 }
+
+/* Numara v2.0 review edition — local-first workspaces */
+const byId=id=>document.getElementById(id);
+const makeId=()=>globalThis.crypto?.randomUUID?.()||('local-'+Date.now()+'-'+Math.random().toString(36).slice(2));
+function classLevel(stage){return stage.level||stage.lbl.split(' — ')[0];}
+function levelOptions(){return [...new Set(APP.getStages().map(classLevel))];}
+function allowedClassIndices(level=APP.selectedClass){const stages=APP.getStages();return stages.map((s,i)=>i).filter(i=>!level||classLevel(stages[i])===level);}
+function currentClassStageIndex(){const valid=allowedClassIndices();return valid.includes(APP.opts.diff)?APP.opts.diff:(valid[0]??0);}
+function currentClassStage(){return APP.getStages()[currentClassStageIndex()];}
+function fillLevelSelect(id,level=''){const e=byId(id);e.replaceChildren(new Option('Select class level',''));levelOptions().forEach(v=>e.add(new Option(v,v)));if(levelOptions().includes(level))e.value=level;}
+function allClasses(){return APP.store.get('numara_classes_v2')||[];}
+function writeClasses(rows){APP.store.set('numara_classes_v2',rows);}
+let activeClassCode='';
+let currentJoinedClass=null;
+function classByCode(code){return allClasses().find(c=>c.code===code);}
+function openClassroom(){APP.mode='classroom';APP.student=null;showScreen('classroom-menu');}
+function backStudentLogin(){showScreen(APP.mode==='classroom'?'classroom-menu':'landing');}
+function openStudent(mode){APP.mode=mode;APP.student=null;APP.selectedClass='';currentJoinedClass=null;byId('login-code-group').style.display=mode==='classroom'?'':'none';byId('login-guest-btn').style.display=mode==='classroom'?'none':'';byId('login-title').textContent=mode==='classroom'?'Join your classroom':'Start independent learning';byId('login-name-lbl').textContent=mode==='classroom'?'Assigned pupil ID or nickname':'Your nickname';byId('l-name').value='';byId('l-code').value='';byId('login-error').textContent='';fillLevelSelect('l-class');byId('l-class').disabled=mode==='classroom';byId('l-class-note').textContent=mode==='classroom'?'Your teacher assigns the level automatically after you enter your code.':'Your class level determines your learning tasks.';showScreen('student-login');}
+function syncJoinLevel(){if(APP.mode!=='classroom')return;const c=classByCode(byId('l-code').value.trim().toUpperCase());if(c&&c.curriculum===APP.curriculum){byId('l-class').value=c.level;byId('l-class-note').textContent='Assigned: '+c.level+' · '+c.name;}else{byId('l-class').value='';byId('l-class-note').textContent='Enter a class code created in this browser for the selected curriculum.';}}
+function applyClassAssignment(){if(!currentJoinedClass)return;APP.opts.diff=currentJoinedClass.stage;APP.opts.algo=currentJoinedClass.algorithm;APP.opts.qcount=currentJoinedClass.count;}
+function canLearn(){if(APP.mode==='classroom'&&currentJoinedClass&&classByCode(currentJoinedClass.code)?.condition==='control'){alert('This classroom is assigned to the control condition. Numara intervention activities are unavailable in Classroom mode.');return false;}return !!APP.student;}
+function openClassLevel(level){APP.selectedClass=level;APP.opts.diff=allowedClassIndices(level)[0]??0;}
+const legacyLoginStudent=loginStudent;
+loginStudent=function(){
+  const mode=APP.mode;const name=byId('l-name').value.trim();let level=byId('l-class').value;
+  if(!name){byId('login-error').textContent='Enter your nickname or assigned pupil ID.';return;}
+  if(mode==='classroom'){
+    const code=byId('l-code').value.trim().toUpperCase(),c=classByCode(code);
+    if(!c||c.curriculum!==APP.curriculum){byId('login-error').textContent='Class code not found for this curriculum on this browser.';return;}
+    if(c.study&&!(c.participants||[]).includes(name.toUpperCase())){byId('login-error').textContent='Enter a participant ID registered by the researcher for this classroom.';return;}
+    if(c.condition==='control'){byId('login-error').textContent='This control classroom uses comparison instruction outside Numara. Contact the researcher for assessment.';return;}
+    currentJoinedClass=c;level=c.level;loadClassSummary(code);byId('l-code').value=code;if(c.study)byId('l-name').value=name.toUpperCase();
+  }else{
+    if(!levelOptions().includes(level)){byId('login-error').textContent='Select your class level.';return;}
+    byId('l-code').value='SOLO:'+APP.curriculum+':'+level;
+  }
+  openClassLevel(level);
+  if(currentJoinedClass)applyClassAssignment();
+  legacyLoginStudent();
+  APP.student.classLevel=level;APP.student.mode=mode;
+  APP.student.research=currentJoinedClass?.study?{study:currentJoinedClass.study,condition:currentJoinedClass.condition,participant:APP.student.name,classLevel:level}:null;
+  saveStudent();refreshLearnerView();
+};
+const legacyGuest=loginGuest;
+loginGuest=function(){if(APP.mode==='classroom')return;const level=byId('l-class').value;if(!levelOptions().includes(level)){byId('login-error').textContent='Choose your class level before starting.';return;}openClassLevel(level);legacyGuest();APP.student.classLevel=level;APP.student.mode='independent';refreshLearnerView();};
+function refreshLearnerView(){
+  if(!APP.student)return;
+  byId('sh-class').textContent=APP.selectedClass;
+  renderDiffButtons('diff-buttons');renderDiffButtons('diff-buttons2');renderProgStages();
+  const std=currentClassStage().std;
+  ['lc-box-std','lc-pp-std','tut-box-std','tut-pp-std'].forEach(id=>el(id,std));
+  const assigned=APP.mode==='classroom';
+  byId('preassess-note').textContent=assigned?'Teacher assignment: '+currentClassStage().lbl+' · '+APP.opts.qcount+' questions':'Questions are restricted to '+APP.selectedClass+'.';
+  for(const b of document.querySelectorAll('#panel-practise button[onclick*="setOpt"]')){if(!b.closest('#diff-buttons'))b.disabled=assigned;}
+  byId('tab-coop-btn').style.display=currentJoinedClass?.study?'none':'';
+  byId('tab-reasoning-btn').style.display=currentJoinedClass?.study?'none':'';
+  byId('tab-learn-btn').click();
+}
+function newClassroom(){activeClassCode='';byId('classroom-select').value='';byId('classroom-name').value='';fillLevelSelect('classroom-level');byId('classroom-stage').replaceChildren(new Option('Select a class level',''));byId('classroom-algo').value='both';byId('classroom-count').value='10';byId('new-room-code').value='';byId('t-room-code').textContent='Not created';byId('classroom-status').textContent='Enter a class name and level, then save.';simStudents=[];classLog=[];classErrPatterns={};renderTeacherDash();}
+function refreshClassSelector(){const sel=byId('classroom-select');sel.replaceChildren(new Option('New classroom',''));allClasses().filter(c=>c.curriculum===APP.curriculum).forEach(c=>sel.add(new Option(c.name+' · '+c.code,c.code)));sel.value=activeClassCode;}
+function renderAssignmentStages(){const level=byId('classroom-level').value,sel=byId('classroom-stage');sel.replaceChildren();if(!level){sel.add(new Option('Select a class level',''));return;}allowedClassIndices(level).forEach(i=>sel.add(new Option(APP.getStages()[i].lbl,String(i))));}
+function selectClassroom(code){if(!code){newClassroom();return;}const c=classByCode(code);if(!c||c.curriculum!==APP.curriculum)return;activeClassCode=code;refreshClassSelector();byId('classroom-name').value=c.name;fillLevelSelect('classroom-level',c.level);renderAssignmentStages();byId('classroom-stage').value=String(c.stage);byId('classroom-algo').value=c.algorithm;byId('classroom-count').value=String(c.count);byId('new-room-code').value=code;byId('t-room-code').textContent=code;byId('classroom-status').textContent='Saved local class: '+c.level+(c.study?' · '+c.condition:'');loadClassSummary(code);renderTeacherDash();}
+function saveClassroom(){const name=byId('classroom-name').value.trim(),level=byId('classroom-level').value,stage=Number(byId('classroom-stage').value);if(!name||!levelOptions().includes(level)||!allowedClassIndices(level).includes(stage)){byId('classroom-status').textContent='Enter a name, class level and matching assignment.';return;}
+  const rows=allClasses(),existing=rows.find(c=>c.code===activeClassCode);if(existing?.study&&existing.level!==level){byId('classroom-status').textContent='Class level is locked after study assignment; create a new class instead.';return;}
+  let code=existing?.code;if(!code){do{code='NM'+Math.random().toString(36).slice(2,8).toUpperCase().padEnd(6,'0')}while(rows.some(c=>c.code===code));}
+  const record={...existing,code,name,level,curriculum:APP.curriculum,stage,algorithm:byId('classroom-algo').value,count:Number(byId('classroom-count').value)};
+  writeClasses([...rows.filter(c=>c.code!==code),record]);activeClassCode=code;selectClassroom(code);byId('classroom-status').textContent='Class saved. Pupil join code: '+code;announce('Class saved','polite');
+}
+function loadClassSummary(code){const data=APP.store.get('numara_class_summary_'+code)||{};simStudents=(data.students||[]).filter(s=>s.isReal);classLog=data.activity||[];classErrPatterns=data.errors||{};}
+function saveClassSummary(code){APP.store.set('numara_class_summary_'+code,{students:simStudents,activity:classLog,errors:classErrPatterns});}
+enterTeacher=function(){APP.mode='teacher';APP.student=null;APP.selectedClass='';showScreen('teacher');refreshClassSelector();const available=allClasses().filter(c=>c.curriculum===APP.curriculum);if(available.length)selectClassroom(available.find(c=>c.code===activeClassCode)?.code||available[0].code);else newClassroom();renderTeacherStandards();el('tt-controls','Class setup');el('tp-controls-title','Teacher controls');el('log-title','Recorded classroom activity');el('d-attempts-lbl','Recorded questions');el('ctrl-sharecode-lbl','Share this class code with pupils using this browser.');tTab('controls',byId('tt-controls'));};
+updateRoomCode=function(){byId('new-room-code').value=activeClassCode;byId('classroom-status').textContent='Class codes are generated and stay fixed. Use New class for another code.';};
+resetClassData=function(){if(!activeClassCode)return;simStudents=[];classLog=[];classErrPatterns={};saveClassSummary(activeClassCode);renderTeacherDash();};
+const oldLogClassActivity=logClassActivity;
+logClassActivity=function(ok,n1,n2,ans){if(APP.mode!=='classroom'||!currentJoinedClass)return;oldLogClassActivity(ok,n1,n2,ans);saveClassSummary(currentJoinedClass.code);};
+const oldSyncRealStudent=syncRealStudent;
+syncRealStudent=function(student,score,correct,total,streak,skills){if(APP.mode!=='classroom'||!currentJoinedClass)return;oldSyncRealStudent(student,score,correct,total,streak,skills);const row=simStudents.find(s=>s.code===student.code&&s.name===student.name);if(row){row.online=false;row.stageAttempts=student.stageAttempts||[];}saveClassSummary(currentJoinedClass.code);};
+const legacyRenderReports=renderReports;
+renderReports=function(){legacyRenderReports();byId('r-sessions').textContent=simStudents.length?simStudents.reduce((a,s)=>a+(s.stageAttempts||[]).reduce((x,y)=>x+y,0),0):'0';};
+function studyStatus(msg){byId('study-status').textContent=msg;}
+function populateStudyClasses(){const sel=byId('study-class'),prev=sel.value;sel.replaceChildren(new Option('Select a classroom',''));allClasses().forEach(c=>sel.add(new Option(c.name+' · '+c.code,c.code)));sel.value=prev||'';renderStudyRoster();}
+function renderStudyRoster(){const c=classByCode(byId('study-class').value);if(c?.study){byId('study-code').value=c.study;byId('study-arm').value=c.condition;}byId('study-roster').textContent=c?.study?'Study '+c.study+' · '+c.condition+' · '+(c.participants||[]).length+' participant(s): '+(c.participants||[]).join(', '):'No study enrolled for this classroom.';}
+function assignStudyClass(){const code=byId('study-class').value,id=byId('study-code').value.trim().toUpperCase(),arm=byId('study-arm').value;const rows=allClasses(),c=rows.find(x=>x.code===code);if(!c||!/^[A-Z0-9_-]{3,40}$/.test(id)){studyStatus('Choose a class and enter a 3–40 character study code.');return;}if(c.participants?.length&&(c.study!==id||c.condition!==arm)){studyStatus('Study and condition are locked after enrolment. Use a separate new classroom.');return;}c.study=id;c.condition=arm;c.participants=c.participants||[];writeClasses(rows);renderStudyRoster();studyStatus('Study assignment saved locally.');}
+function enrolParticipant(){const code=byId('study-class').value,id=byId('study-participant').value.trim().toUpperCase();const rows=allClasses(),c=rows.find(x=>x.code===code);if(!c?.study||!/^[A-Z0-9_-]{3,40}$/.test(id)){studyStatus('Assign the classroom first; enter a pseudonymous ID of 3–40 letters, numbers, hyphens or underscores.');return;}if(rows.some(r=>r.code!==c.code&&r.study===c.study&&r.participants?.includes(id))){studyStatus('This participant ID is already registered in another classroom in this study.');return;}c.participants=[...new Set([...(c.participants||[]),id])];writeClasses(rows);renderStudyRoster();studyStatus('Participant registered: '+id);}
+function openResearcher(){APP.mode='researcher';APP.student=null;showScreen('researcher');populateStudyClasses();updateResearchBar();updateAssessCount();refreshResearchEventSummary();el('ctrl-assess-desc','Select the enrolled classroom and participant above. Fixed 20-item class-level review forms use identical items for pre/post; validation is required before research use.');}
+function exportClassSummary(){if(!activeClassCode||!simStudents.length){alert("No classroom records to export yet.");return;}downloadCSV(toCSV(simStudents.map(s=>({classroom_code:activeClassCode,pupil_id:s.name,questions:s.attempts,correct:s.correct,score:s.score,box_questions:s.boxAttempts,box_correct:s.boxCorrect,pp_questions:s.ppAttempts,pp_correct:s.ppCorrect}))),"numara_class_summary_"+activeClassCode+".csv");}
+function refreshResearchEventSummary(){const events=APP.store.get('research_events_v2')||[];const responses=events.filter(e=>e.event_type==='step'||e.event_type==='final');byId('research-event-summary').textContent=events.length+' events · '+responses.filter(e=>e.is_correct===0).length+' incorrect responses · '+events.filter(e=>e.event_type==='hint').length+' hints';}
+function exportResearchEvents(){const rows=APP.store.get('research_events_v2')||[];if(!rows.length){studyStatus('No research events yet.');return;}downloadCSV(toCSV(rows),'numara_research_events.csv');}
+function classifyResponse(kind,answer,expected,a,b){if(answer==null||expected==null)return '';if(answer===expected)return 'correct';if(kind==='step'&&answer===a+b)return 'possible_operation_error';if(kind==='step'&&answer>0&&(answer*10===expected||answer===expected*10||answer*100===expected||answer===expected*100))return 'possible_place_value_error';return kind==='final'?'incorrect_total_unclassified':'incorrect_partial_product_unclassified';}
+function recordGameEvent(kind,answer,expected,extra={}){const G=APP.G,s=APP.student;if(!s||!G.sessionId||G.isCoop)return;const e={event_id:makeId(),timestamp:new Date().toISOString(),session_id:G.sessionId,item_id:G.sessionId+'-'+G.q,item_index:G.q,participant_id:s.research?.participant||null,study_id:s.research?.study||null,classroom_code:s.research?s.code:null,condition:s.research?.condition||null,class_level:APP.selectedClass,curriculum:APP.curriculum,algorithm:G.algo,factor_1:G.n1,factor_2:G.n2,event_type:kind,student_response:answer,expected_response:expected,is_correct:answer==null||expected==null?null:Number(answer===expected),error_indicator:classifyResponse(kind,answer,expected,extra.partial_a,extra.partial_b),hint_used:G.hintUsed?1:0,time_multiplier:APP.extTimeMult,...extra};G.events=G.events||[];G.events.push(e);if(s.research){const events=APP.store.get('research_events_v2')||[];events.push(e);APP.store.set('research_events_v2',events);}}
+function buildAssessmentForm(level,curriculum){const config=CURRICULA[curriculum];const stages=config.stages.filter(s=>classLevel(s)===level);if(!stages.length)return [];let seed=78031;for(const ch of curriculum+'|'+level)seed=(seed*31+ch.charCodeAt(0))>>>0;const pick=(lo,hi)=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return lo+seed%(hi-lo+1)};const results=[],seen=new Set();for(let i=0;i<20;i++){const stage=stages[i%stages.length];let a,b,key,tries=0;do{a=pick(...stage.n1);b=pick(...stage.n2);key=a+'x'+b;tries++;}while(seen.has(key)&&tries<100);seen.add(key);results.push({id:curriculum+'-'+level.replace(/\s/g,'')+'-V1-'+String(i+1).padStart(2,'0'),n1:a,n2:b,band:level,std:stage.std});}return results;}
+launchFixedAssessment=function(type){const c=classByCode(byId('study-class').value),participant=byId('study-participant').value.trim().toUpperCase();if(!c?.study||!c.participants?.includes(participant)){studyStatus('Select the enrolled classroom and enter a registered study ID before starting the assessment.');return;}const items=buildAssessmentForm(c.level,c.curriculum);if(items.length!==20){studyStatus('No fixed review form exists for this class.');return;}ASSESS.type=type;ASSESS.items=items;ASSESS.idx=0;ASSESS.answers=[];ASSESS.startTs=new Date().toISOString();ASSESS.anonId=participant;ASSESS.context={study:c.study,condition:c.condition,classLevel:c.level,instrument:c.curriculum+'-'+c.level+'-V1'};el('assess-type-label',type==='pre'?'Pre-assessment':'Post-assessment');el('assess-anon-id','ID: '+participant);byId('assess-question-area').style.display='block';byId('assess-result-area').style.display='none';showScreen('assessment');renderAssessItem();};
+let reasonCurrent=null;
+function newReasoningTask(){if(!canLearn()||currentJoinedClass?.study)return;const [a,b]=freshTutProblem(),kind=rand(0,2);let question='',correct,choices=[];
+  if(kind===0){question='A shop has '+a+' packets with '+b+' items in each. How many items are there altogether?';correct=a*b;}
+  else if(kind===1){question='A pupil writes '+a+' × '+b+' = '+(a+b)+'. What is the correct product? Explain why adding the two factors is not generally multiplication.';correct=a*b;}
+  else{const parts=placeVals(a);question=parts.length>1?'Break '+a+' into '+parts.join(' + ')+'. Calculate the product with '+b+' by adding the partial products.':'Imagine '+a+' equal groups with '+b+' items. What is the total?';correct=a*b;}
+  if(APP.selectedClass==='Primary 3'&&kind===2){const a1=rand(2,9),b1=rand(2,9),c1=rand(2,9);question='Calculate '+a1+' × '+b1+' × '+c1+'. Which two factors would you multiply first, and why?';correct=a1*b1*c1;}
+  if(APP.selectedClass==='Primary 2'){question='There are '+a+' equal groups of '+b+'. Write the repeated addition '+Array.from({length:a},()=>b).join(' + ')+' and find the total.';correct=a*b;}
+  reasonCurrent={correct,submitted:false};byId('reason-task').replaceChildren();const p=document.createElement('p');p.textContent=question;byId('reason-task').append(p);const label=document.createElement('label');label.textContent='Your answer';label.htmlFor='reason-answer';byId('reason-task').append(label);const input=document.createElement('input');input.type='number';input.id='reason-answer';input.className='inp';input.inputMode='numeric';byId('reason-task').append(input);const explanation=document.createElement('textarea');explanation.className='inp';explanation.id='reason-explanation';explanation.placeholder='Explain your reasoning (optional)';explanation.setAttribute('aria-label','Explain your reasoning');byId('reason-task').append(explanation);const button=document.createElement('button');button.className='btn btn-green';button.textContent='Check answer';button.onclick=checkReasoning;byId('reason-task').append(button);byId('reason-feedback').textContent='';}
+function checkReasoning(){if(!reasonCurrent||reasonCurrent.submitted)return;const value=parseWholeAnswer(byId('reason-answer').value);if(isNaN(value)){byId('reason-feedback').textContent='Enter a whole-number answer.';return;}if(value===reasonCurrent.correct){reasonCurrent.submitted=true;byId('reason-feedback').textContent='Correct. Check that your explanation shows the equal groups or partial products.';}else byId('reason-feedback').textContent='Try again. Think about the number of equal groups and the quantity in each group.';}
+function initReviewWorkspaces(){
+  byId('l-code').addEventListener('input',syncJoinLevel);
+  byId('study-class').addEventListener('change',renderStudyRoster);
+  const cards=byId('researcher-cards');
+  ['research-setup-card','ctrl-assess-h4','export-status'].forEach(id=>{const e=byId(id);if(e){const card=e.closest('.ctrl-card');if(card)cards.append(card);}});
+  // The legacy single-condition pilot settings remain available only in Researcher, not Teacher.
+  byId('research-setup-card').style.display='none';
+  const quick=document.querySelector('#tp-overview .research-bar');if(quick)quick.style.display='none';
+  ['t-condition-badge','t-pilot-id-chip','t-export-btn','t-online'].forEach(id=>{const e=byId(id);if(e){if(id==='t-online')e.parentElement.style.display='none';else e.style.display='none';}});
+  byId('d-assessments-count').closest('.dash-tile').style.display='none';
+  byId('d-attempts-lbl').textContent='Recorded questions';
+  byId('new-room-code').readOnly=true;
+  byId('ctrl-update-btn').style.display='none';
+  el('ctrl-sharecode-lbl','Share the generated code with pupils on this browser.');
+  el('log-title','Recorded classroom activity');
+  el('tt-controls','Class setup');
+  const form=byId('ctrl-assess-desc');if(form)form.textContent='Select the classroom and participant above. Fixed 20-item class-level review forms use the same questions for pre/post; these require instrument validation before use in research.';
+  const standards=byId('standards-grid');if(standards){const p=document.createElement('p');p.style.fontSize='12px';p.innerHTML='Nigeria: <a href="https://www.nerdc.gov.ng/content_manager/primary/pri1-3_maths.pdf" target="_blank" rel="noopener">NERDC Primary 1–3</a> · <a href="https://www.nerdc.gov.ng/content_manager/primary/pri4-6_maths.pdf" target="_blank" rel="noopener">Primary 4–6</a>. This release covers whole-number multiplication, not the entire curriculum.';standards.parentElement.insertBefore(p,standards);}
+}
+document.addEventListener('DOMContentLoaded',initReviewWorkspaces);
+
 </script>
 
 <!-- ASSESSMENT SCREEN — Nigeria Pilot Phase 0 -->
 <div class="screen" id="assessment">
   <!-- Sticky top bar -->
   <div class="assess-top">
-    <button class="btn btn-ghost btn-sm" onclick="showScreen('teacher')" style="flex-shrink:0;">← Back</button>
+    <button class="btn btn-ghost btn-sm" onclick="openResearcher()" style="flex-shrink:0;">← Back</button>
     <div style="flex:1;">
-      <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);">Nigeria Pilot · NERDC fixed assessment</div>
+      <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);">Numara · Class-level fixed review assessment</div>
       <div id="assess-type-label" style="font-size:15px;font-weight:900;color:var(--indigo);">Assessment</div>
     </div>
     <div id="assess-anon-id" style="font-family:monospace;font-size:11px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:3px 8px;color:var(--muted);"></div>
@@ -5546,7 +5724,7 @@ function setExtTime(val){
         </button>
       </div>
       <div id="assess-fb" style="font-size:16px;font-weight:800;min-height:24px;text-align:center;margin-bottom:12px;" dir="ltr"></div>
-      <div class="assess-lock-notice">🔒 Research instrument · 20 fixed items · No hints available</div>
+      <div class="assess-lock-notice">🔒 Review instrument · 20 fixed items · No hints or immediate correctness feedback</div>
     </div>
 
     <!-- Results area -->
@@ -5563,7 +5741,7 @@ function setExtTime(val){
         <div id="assess-band-breakdown"></div>
       </div>
       <div style="background:var(--green-lt);border:1px solid var(--green);border-radius:var(--rsm);padding:12px 16px;font-size:12px;font-weight:800;color:var(--green-dk);text-align:center;margin-bottom:16px;">
-        ✓ Record saved and anonymised — no names stored. Export from the dashboard.
+        ✓ Pseudonymous assessment record saved on this browser. Export from the dashboard.
       </div>
       <button class="btn btn-primary btn-wide" onclick="showScreen('teacher');updateResearchBar();" style="border-radius:var(--rsm);">
         ← Back to dashboard
