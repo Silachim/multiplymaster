@@ -1033,7 +1033,7 @@ body.text-spacing p,body.text-spacing li,body.text-spacing div,body.text-spacing
     <div class="sh-panel active" id="panel-learn">
       <div style="font-size:20px;font-weight:900;margin-bottom:4px;" id="learn-title">Choose a Tutorial</div>
       <div style="font-size:13px;color:var(--muted);margin-bottom:18px;" id="learn-sub">Learn the algorithms step by step — you supply every answer!</div>
-      <div class="learn-grid">
+      <div class="learn-grid" id="algorithm-learn-grid">
         <div class="card learn-card gt" onclick="startTut('box')">
           <div class="lc-icon">⊞</div>
           <div class="lc-title" id="lc-box-title">Box Method</div>
@@ -1051,6 +1051,10 @@ body.text-spacing p,body.text-spacing li,body.text-spacing div,body.text-spacing
           <button class="btn btn-orange btn-sm" id="lc-pp-btn">Start Tutorial</button>
         </div>
       </div>
+      <div id="groups-learn-grid" class="learn-grid" style="display:none;margin-bottom:16px">
+        <div class="card learn-card gt"><div class="lc-icon">🧺</div><div class="lc-title">Equal groups</div><div class="lc-desc">Count objects in baskets, then add the equal groups.</div><button class="btn btn-green btn-sm" onclick="startGroupTutorial('groups')">Learn with groups</button></div>
+        <div class="card learn-card ot"><div class="lc-icon">🔵</div><div class="lc-title">Arrays</div><div class="lc-desc">Count equal rows and connect them to multiplication.</div><button class="btn btn-orange btn-sm" onclick="startGroupTutorial('array')">Explore arrays</button></div>
+      </div>
       <div style="font-size:15px;font-weight:900;margin-bottom:10px;" id="prog-title">📈 Learning Progression</div>
       <div class="prog-stages" id="prog-stages"></div>
     </div>
@@ -1060,7 +1064,7 @@ body.text-spacing p,body.text-spacing li,body.text-spacing div,body.text-spacing
       <div style="font-size:20px;font-weight:900;margin-bottom:14px;" id="practice-title">🎮 Practice Mode</div>
       <div class="practice-config">
         <div class="sec-lbl" id="algo-lbl">Algorithm</div>
-        <div class="diff-grid" style="margin-bottom:18px;">
+        <div class="diff-grid" id="algorithm-options" style="margin-bottom:18px;">
           <button class="dpill active" onclick="setOpt(this,'algo','both')" id="algo-both-btn">🔀 Both</button>
           <button class="dpill" onclick="setOpt(this,'algo','box')" id="algo-box-btn">⊞ Box</button>
           <button class="dpill" onclick="setOpt(this,'algo','pp')" id="algo-pp-btn">≡ Partial Products</button>
@@ -1110,7 +1114,7 @@ body.text-spacing p,body.text-spacing li,body.text-spacing div,body.text-spacing
     <!-- PROGRESS -->
     <div class="sh-panel" id="panel-progress">
       <div style="font-size:20px;font-weight:900;margin-bottom:14px;" id="progress-title">📊 My Progress</div>
-      <div class="stats-row" id="progress-stats"></div>
+      <p id="legacy-score-note" style="display:none;color:var(--muted);font-size:12px;margin-bottom:10px">Older sessions used retry-based scoring. Historical totals may be inflated; new rounds use first-attempt scoring.</p><div class="stats-row" id="progress-stats"></div>
       <div class="card" style="padding:18px;margin-bottom:14px;">
         <div style="font-size:14px;font-weight:900;margin-bottom:12px;" id="stage-acc-title">Accuracy by Stage</div>
         <div id="skill-bars"></div>
@@ -1249,6 +1253,12 @@ body.text-spacing p,body.text-spacing li,body.text-spacing div,body.text-spacing
   </div>
 </div>
 
+<div class="screen" id="tut-groups">
+  <div class="gwrap" role="main"><button class="btn btn-ghost btn-sm" onclick="showScreen('student-home')">← Back</button>
+    <div class="card" style="padding:22px;margin-top:16px"><h2 id="group-tut-title">Equal groups</h2><p id="group-tut-intro" style="margin:12px 0"></p><div id="group-tut-visual"></div><p id="group-tut-equation" style="font-size:22px;font-weight:900;margin:16px 0" dir="ltr"></p>
+      <label for="group-tut-inp">How many altogether?</label><div style="display:flex;gap:8px;margin:10px 0;flex-wrap:wrap"><input id="group-tut-inp" class="inp" type="number" inputmode="numeric" style="max-width:180px" onkeydown="if(event.key==='Enter')checkGroupTutorial()"><button id="group-tut-check" class="btn btn-green" onclick="checkGroupTutorial()">Check</button></div><p id="group-tut-feedback" role="status" style="min-height:32px;font-weight:800"></p><button id="group-tut-next" class="btn btn-primary" onclick="startGroupTutorial(groupTutorial.mode)" style="display:none">Try another example</button></div>
+  </div>
+</div>
 <div class="screen" id="game">
   <div class="gwrap" id="main-content-6" role="main">
     <div class="gtop" role="toolbar" aria-label="Game controls">
@@ -1336,6 +1346,7 @@ body.text-spacing p,body.text-spacing li,body.text-spacing div,body.text-spacing
       <div class="r-tile card"><div class="r-val" id="r-best">0</div><div class="r-lbl" id="r-best-lbl">Best Streak</div></div>
       <div class="r-tile card"><div class="r-val" id="r-xp">0</div><div class="r-lbl" id="r-xp-lbl">XP</div></div>
     </div>
+    <p id="r-round-note" style="margin:0 0 14px;color:var(--muted);font-size:13px"></p>
     <div class="error-analysis" id="r-error-analysis">
       <h3 id="r-analysis-title">🔍 Answer Analysis</h3>
       <div id="r-error-list"></div>
@@ -1453,7 +1464,7 @@ body.text-spacing p,body.text-spacing li,body.text-spacing div,body.text-spacing
           <label for="classroom-name">Class name</label><input id="classroom-name" class="inp" placeholder="e.g. Primary 3A" maxlength="48">
           <label for="classroom-level">Class level</label><select class="inp" id="classroom-level" onchange="renderAssignmentStages()"></select>
           <label for="classroom-stage">Assigned practice</label><select class="inp" id="classroom-stage"></select>
-          <label for="classroom-algo">Algorithm</label><select class="inp" id="classroom-algo"><option value="both">Both</option><option value="box">Box Method</option><option value="pp">Partial Products</option></select>
+          <label for="classroom-algo">Learning approach</label><select class="inp" id="classroom-algo"><option value="groups">Equal groups and arrays</option><option value="both">Both algorithms</option><option value="box">Box Method</option><option value="pp">Partial Products</option></select>
           <label for="classroom-count">Questions</label><select class="inp" id="classroom-count"><option>5</option><option selected>10</option><option>15</option><option>20</option></select>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-primary btn-sm" onclick="saveClassroom()">Save class &amp; assignment</button><button class="btn btn-ghost btn-sm" onclick="newClassroom()">New class</button></div>
           <p id="classroom-status" role="status" style="margin-top:9px;font-size:12px"></p></div>
@@ -2798,6 +2809,7 @@ const LANGS = {
 };
 
 // ── CURRICULUM FRAMEWORKS ──
+Object.assign(LANGS.en.ui,{perfect:'Perfect round!',amazing:'Great work!',goodJob:'Well done!',keepGoing:'Keep going!',tryAgain2:'Keep practising!',tutorialComplete:'🎉 Tutorial complete!',tryOtherAlgo:'→',tooSmall:'Your answer is too small.',tooLarge:'Your answer is too large.',soClose:'Very close!',byOnly:'',addedInstead:'You added the two factors instead of multiplying them.',incorrect:'Not quite. ',nextQuestion:'Next question',subPerfect:'Every question was correct on the first attempt!',noErrors:'No questions missed.',tutBoxStep6:'Add all the parts',tutBoxStep2:'Break down the numbers',addAll:'Add all the parts',groupMode:'Equal groups and arrays',groupQuestion:'How many altogether?',groupLearn:'Learn with equal groups',groupArray:'Explore arrays'});
 LANGS['en-GB']={...LANGS.en,name:'English (UK)',native:'British English',flag:'🇬🇧',ui:{...LANGS.en.ui}};
 for(const [key,value] of Object.entries(LANGS['en-GB'].ui)){if(typeof value==='string')LANGS['en-GB'].ui[key]=value.replace(/\bColor\b/g,'Colour').replace(/\bcolor\b/g,'colour').replace(/\bcolors\b/g,'colours').replace(/\banonymized\b/gi,'pseudonymised').replace(/\bpersonalized\b/gi,'personalised').replace(/\borganize\b/gi,'organise').replace(/\bCenter\b/g,'Centre').replace(/\bcenter\b/g,'centre').replace(/\bPractice Mode\b/g,'Practice Mode');}
 LANGS['en-GB'].ui.student='Pupil';
@@ -2940,7 +2952,7 @@ const CURRICULA = {
   ]},
 
   nerdc: { name:'NERDC (Nigeria)', countries:'Nigeria', flag:'🇳🇬', continent:'Africa', stages:[
-    {lbl:'Primary 2 — Equal groups',level:'Primary 2',n1:[2,5],n2:[2,9],t:60,std:'NERDC P2 · repeated addition'},
+    {lbl:'Primary 2 — Equal groups',level:'Primary 2',n1:[2,5],n2:[2,9],t:60,std:'NERDC P2 · equal groups and repeated addition',foundation:true},
     {lbl:'Primary 3 — Multiplication facts',level:'Primary 3',n1:[1,9],n2:[1,9],t:60,std:'NERDC P3 · multiplication table'},
     {lbl:'Primary 3 — Two digits × one digit',level:'Primary 3',n1:[11,99],n2:[2,9],t:90,std:'NERDC P3 · 2-digit × 1-digit'},
     {lbl:'Primary 4 — Two-digit multiplier',level:'Primary 4',n1:[11,99],n2:[10,50],t:120,std:'NERDC P4 · whole-number multiplication'},
@@ -3203,7 +3215,7 @@ function ttsFinal(){
 function ttsQuestion(){
   if(!APP.tts) return;
   const G=APP.G; if(!G) return;
-  const algo=G.algo==='box'?APP.t('boxMethod'):APP.t('partialProducts');
+  const algo=G.algo==='groups'?APP.t('groupMode'):G.algo==='box'?APP.t('boxMethod'):APP.t('partialProducts');
   const timesWord=APP.t('calculate')||'×';
   ttsSpeak(`${algo}. ${APP.t('problem')}: ${APP.fmtNum(G.n1)} ${timesWord} ${APP.fmtNum(G.n2)}.`,true);
 }
@@ -3984,11 +3996,12 @@ function renderProgress(){
       <div class="skill-bar-track"><div class="skill-bar-fill" style="width:${pct}%;background:${col};${isRTL?'float:right;':''}"></div></div>
       <div class="skill-bar-pct" dir="ltr">${a!==null&&a!==undefined?pct+'%':'—'}</div></div>`;
   }).join('');
-  document.getElementById('ach-grid').innerHTML=ACHIEVEMENTS.map(a=>`
+  document.getElementById('ach-grid').innerHTML=ACHIEVEMENTS.filter(a=>!isFoundation()||!['box','pp','both','bolt'].includes(a.id)).map(a=>`
     <div class="ach-card card ${a.fn(s)?'earned':''}">
       <div class="ach-icon">${a.icon}</div><div class="ach-name">${APP.t(a.nameKey)}</div><div class="ach-desc">${APP.t(a.descKey)}</div>
     </div>`).join('');
   const sessions=s.sessions||[];
+  byId('legacy-score-note').style.display=sessions.some(x=>!x.scoring_version)?'':'none';
   document.getElementById('hist-list').innerHTML=sessions.length?
     [...sessions].reverse().slice(0,10).map(ses=>`
       <div class="hist-row"><div class="hist-dot ${ses.acc>=60?'ok':'no'}"></div>
@@ -4021,6 +4034,7 @@ function toggleFactRef(){
 let demoAlgo='box';
 function setDemoAlgo(a,btn){ demoAlgo=a; document.querySelectorAll('#panel-tools .dpill').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); genDemo(); }
 function genDemo(){
+  if(isFoundation()){const [a,b]=freshTutProblem();byId('demo-area').innerHTML=groupVisual(a,b,'groups')+'<p>'+groupAddition(a,b)+' = '+APP.fmtNum(a*b)+'</p>';return;}
   const [n1,n2]=freshTutProblem();
   const el=document.getElementById('demo-area'); if(!el) return;
   const pv1=placeVals(n1),pv2=placeVals(n2);
@@ -4072,6 +4086,34 @@ const TUT_PROBLEMS=[
   [32,45],[24,63],[56,31],[43,27],[71,34],[25,48],[64,23],[36,52],[47,21],[28,54],
 ];
 
+function isFoundation(){return !!currentClassStage()?.foundation;}
+function syncAssignmentApproaches(level){
+  const sel=byId('classroom-algo'),foundation=APP.getStages().some(s=>classLevel(s)===level&&s.foundation);
+  sel.replaceChildren(...(foundation?[new Option('Equal groups and arrays','groups')]:[new Option('Both algorithms','both'),new Option('Box Method','box'),new Option('Partial Products','pp')]));
+}
+function groupAddition(a,b){return Array.from({length:a},()=>APP.fmtNum(b)).join(' + ');}
+function groupVisual(a,b,mode){
+  const array=mode==='array',icon=array?'●':'🍊';
+  const rows=Array.from({length:a},(_,i)=>`<div aria-hidden="true" style="display:flex;gap:7px;flex-wrap:nowrap;align-items:center;justify-content:center;${array?'':'padding:10px;border:2px solid var(--green);border-radius:12px;background:var(--surface2);'}">${Array.from({length:b},()=>`<span style="font-size:clamp(13px,3vw,24px);color:var(--indigo);line-height:1.25">${icon}</span>`).join('')}</div>`).join('');
+  return `<div role="img" aria-label="${a} ${array?'rows':'groups'} of ${b} objects" style="display:flex;flex-direction:column;gap:10px;align-items:center;padding:16px;border-radius:14px;background:var(--surface2);margin:12px 0"><strong>${APP.fmtNum(a)} ${array?'rows':'groups'} of ${APP.fmtNum(b)}</strong>${rows}</div>`;
+}
+let groupTutorial=null;
+function startGroupTutorial(mode){
+  if(!canLearn()||!isFoundation())return;
+  const [a,b]=freshTutProblem();groupTutorial={a,b,mode};
+  byId('group-tut-title').textContent=mode==='array'?'Explore arrays':'Equal groups';
+  byId('group-tut-intro').textContent=mode==='array'?'Each row has the same number of dots. Count the rows, then add the dots.':'Each group has the same number of oranges. Count the groups, then add the oranges.';
+  byId('group-tut-visual').innerHTML=groupVisual(a,b,mode);
+  byId('group-tut-equation').textContent=APP.fmtNum(a)+' × '+APP.fmtNum(b)+' = '+groupAddition(a,b)+' = ?';
+  byId('group-tut-inp').value='';byId('group-tut-inp').disabled=false;byId('group-tut-check').disabled=false;byId('group-tut-next').style.display='none';byId('group-tut-feedback').textContent='';
+  showScreen('tut-groups');byId('group-tut-inp').focus();
+}
+function checkGroupTutorial(){
+  const {a,b}=groupTutorial||{};const inp=byId('group-tut-inp');if(!a||inp.disabled)return;const val=parseWholeAnswer(inp.value);
+  if(isNaN(val)){byId('group-tut-feedback').textContent='Enter a whole number.';return;}
+  if(val===a*b){byId('group-tut-feedback').textContent='Correct! '+groupAddition(a,b)+' = '+APP.fmtNum(a*b)+'.';inp.disabled=true;byId('group-tut-check').disabled=true;byId('group-tut-next').style.display='';beep(true);}
+  else{byId('group-tut-feedback').textContent='Not quite. Count each group again, or add '+groupAddition(a,b)+'.';beep(false);inp.select();}
+}
 function freshTutProblem(){
   const stage=currentClassStage();
   return [rand(stage.n1[0],stage.n1[1]),rand(stage.n2[0],stage.n2[1])];
@@ -4091,6 +4133,7 @@ function buildTutBCells(n1,n2){
 
 function startTut(type){
   if(!canLearn())return;
+  if(isFoundation())return startGroupTutorial(type==='box'?'groups':'array');
   if(type==='box'){
     [BN1,BN2]=freshTutProblem();
     const pv1=placeVals(BN1), pv2=placeVals(BN2);
@@ -4129,7 +4172,7 @@ function renderBStep(){
     <button class="btn btn-green" style="margin-top:10px;" onclick="bNext()">${t('continue')}</button>`;
   } else if(bStep>=2&&bStep<BCELLS.length+2){
     const ci=bStep-2, cell=BCELLS[ci];
-    html=`<div class="step-hdr"><div class="step-badge g">${bStep+1}</div><h2 class="g">${t('stepTitle2')} ${ci+1}: ${cell.eq}</h2></div>
+    html=`<div class="step-hdr"><div class="step-badge g">${bStep+1}</div><h2 class="g">${cell.eq}</h2></div>
     <div class="step-body">${t('calculate')} <strong dir="ltr">${cell.eq}</strong></div>
     ${buildBGrid(ci)}
     <div class="prompt"><span>💡</span> <span dir="ltr">${t('whatIs')} ${cell.eq} ${t('equals')}</span></div>
@@ -4142,7 +4185,7 @@ function renderBStep(){
     </div>
     <div class="fb" id="b-fb"></div>`;
   } else if(bStep===BCELLS.length+2){
-    html=`<div class="step-hdr"><div class="step-badge g">${bStep+1}</div><h2 class="g">${t('tutBoxStep6')}</h2></div>
+    html=`<div class="step-hdr"><div class="step-badge g">${bStep+1}</div><h2 class="g">${t('addAll')}</h2></div>
     <div class="step-body">${t('finalQ')}</div>
     ${buildBGrid(BCELLS.length)}
     <div class="prompt"><span>💡</span> <span dir="ltr">${BCELLS.map(c=>APP.fmtNum(c.val)).join(' + ')} = ?</span></div>
@@ -4189,11 +4232,11 @@ function checkBTotal(){
     inp.classList.add('ok');fb.innerHTML=`<span dir="ltr">${APP.t('correct')} ${APP.fmtNum(BN1)} × ${APP.fmtNum(BN2)} = ${APP.fmtNum(BTOTAL)}</span>`;fb.className='fb ok';beep(true);
     if(APP.student){APP.student.boxDone=true;saveStudent();}
     spawnParticles();
-    setTimeout(()=>{if(document.getElementById('b-tot')!==inp||!document.getElementById('tut-box').classList.contains('active'))return;document.getElementById('box-card').innerHTML+=`<div class="done-banner">${APP.t('tutorialComplete')}</div>
+    setTimeout(()=>{if(document.getElementById('b-tot')!==inp||!document.getElementById('tut-box').classList.contains('active'))return;document.getElementById('box-card').insertAdjacentHTML('beforeend',`<div class="done-banner">${APP.t('tutorialComplete')}</div>
       <div style="display:flex;gap:9px;margin-top:12px;flex-wrap:wrap;">
         <button class="btn btn-green" onclick="showScreen('student-home')">${APP.t('home')}</button>
         <button class="btn btn-ghost" onclick="startTut('pp')" style="font-size:13px;">${APP.t('partialProducts')} ${APP.t('tryOtherAlgo')}</button>
-      </div>`;},700);
+      </div>`);},700);
   } else {
     inp.classList.add('no','shk');fb.textContent=APP.t('tryAgain');fb.className='fb no';beep(false);
     setTimeout(()=>{if(inp.isConnected){inp.disabled=false;inp.classList.remove('no','shk');inp.value='';inp.focus();fb.textContent='';fb.className='fb';}},1200);
@@ -4238,7 +4281,7 @@ function renderPPStep(){
     <button class="btn btn-orange" style="margin-top:10px;" onclick="ppNext()">${t('continue')}</button>`;
   } else if(ppStep>=2&&ppStep<PP_ROWS.length+2){
     const ri=ppStep-2,row=PP_ROWS[ri];
-    html=`<div class="step-hdr"><div class="step-badge o">${ppStep+1}</div><h2 class="o">${t('stepTitle2')} ${ri+1}: ${row.eq}</h2></div>
+    html=`<div class="step-hdr"><div class="step-badge o">${ppStep+1}</div><h2 class="o">${row.eq}</h2></div>
     <div class="step-body">${t('calculate')} <strong dir="ltr">${row.eq}</strong></div>
     ${buildPPList(ri)}
     <div class="prompt"><span>💡</span> <span dir="ltr">${t('whatIs')} ${row.eq} ${t('equals')}</span></div>
@@ -4308,11 +4351,11 @@ function checkPPTotal(){
     if(APP.student){APP.student.ppDone=true;saveStudent();}
     spawnParticles();
     const card=document.getElementById('pp-card');
-    setTimeout(()=>{if(document.getElementById('pp-tot')!==inp||!document.getElementById('tut-pp').classList.contains('active'))return;card.innerHTML+=`<div class="done-banner">${APP.t('tutorialComplete')}</div>
+    setTimeout(()=>{if(document.getElementById('pp-tot')!==inp||!document.getElementById('tut-pp').classList.contains('active'))return;card.insertAdjacentHTML('beforeend',`<div class="done-banner">${APP.t('tutorialComplete')}</div>
       <div style="display:flex;gap:9px;margin-top:12px;flex-wrap:wrap;">
         <button class="btn btn-orange" onclick="showScreen('student-home')">${APP.t('home')}</button>
         <button class="btn btn-ghost" onclick="startTut('box')" style="font-size:13px;">${APP.t('boxMethod')} ${APP.t('tryOtherAlgo')}</button>
-      </div>`;},700);
+      </div>`);},700);
   } else {
     inp.classList.add('no','shk');fb.textContent=APP.t('tryAgain');fb.className='fb no';beep(false);
     setTimeout(()=>{if(inp.isConnected){inp.disabled=false;inp.classList.remove('no','shk');inp.value='';inp.focus();fb.textContent='';fb.className='fb';}},1200);
@@ -4340,11 +4383,11 @@ function startGame(){
     score:0,correct:0,streak:0,bestStreak:0,xpEarned:0,
     timerMax:stage.t,timerVal:stage.t,timerInt:null,
     n1:0,n2:0,algo:'box',stageIdx:si,stage,
-    gameAlgo:APP.opts.algo||'both',
+    gameAlgo:stage.foundation?'groups':(APP.opts.algo==='groups'?'both':APP.opts.algo||'both'),
     steps:[],stepIdx:0,stepSolved:[],
     hintUsed:false,hintThisSession:false,
     errorLog:[],wrongAttempts:{},
-    skillData:{box:{correct:0,total:0},pp:{correct:0,total:0}},
+    skillData:{box:{correct:0,total:0},pp:{correct:0,total:0},groups:{correct:0,total:0}},
     isCoop:false,
   };
   document.getElementById('g-final-card').style.display='none';
@@ -4370,11 +4413,11 @@ function startCoopGame(){
     score:0,correct:0,streak:0,bestStreak:0,xpEarned:0,
     timerMax:stage.t,timerVal:stage.t,timerInt:null,
     n1:0,n2:0,algo:'box',stageIdx:si,stage,
-    gameAlgo:APP.opts.algo||'both',
+    gameAlgo:stage.foundation?'groups':(APP.opts.algo==='groups'?'both':APP.opts.algo||'both'),
     steps:[],stepIdx:0,stepSolved:[],
     hintUsed:false,hintThisSession:false,
     errorLog:[],wrongAttempts:{},
-    skillData:{box:{correct:0,total:0},pp:{correct:0,total:0}},
+    skillData:{box:{correct:0,total:0},pp:{correct:0,total:0},groups:{correct:0,total:0}},
     isCoop:true,
   };
   document.getElementById('g-final-card').style.display='none';
@@ -4400,6 +4443,7 @@ function renderCoopBar(){
 
 function nextQ(){
   const G=APP.G;
+  if(G.ended)return;
   if(G.q>=G.totalQ){endGame();return;}
   G.q++;
   G.itemStart=Date.now();G.stepStart=G.itemStart;G.stepAttempt=0;G.finalAttempt=0;G.events=G.events||[];G.sessionId=G.sessionId||makeId();
@@ -4416,42 +4460,48 @@ function nextQ(){
   document.getElementById('g-str').textContent=G.streak;
   document.getElementById('g-std').textContent=G.stage.std;
   const tag=document.getElementById('g-atag');
-  if(G.algo==='box'){tag.textContent='⊞ '+APP.t('boxMethod');tag.className='algo-tag gt';document.getElementById('g-step-title').textContent='⊞ '+APP.t('boxMethod');}
+  if(G.algo==='groups'){tag.textContent='● '+APP.t('groupMode');tag.className='algo-tag gt';document.getElementById('g-step-title').textContent=G.q%2?'Equal groups':'Arrays';}
+  else if(G.algo==='box'){tag.textContent='⊞ '+APP.t('boxMethod');tag.className='algo-tag gt';document.getElementById('g-step-title').textContent='⊞ '+APP.t('boxMethod');}
   else{tag.textContent='≡ '+APP.t('partialProducts');tag.className='algo-tag ot';document.getElementById('g-step-title').textContent='≡ '+APP.t('partialProducts');}
   document.getElementById('g-final-card').style.display='none';
-  document.getElementById('g-gfb').textContent='';
+  document.getElementById('g-gfb').textContent='';document.getElementById('g-gfb').className='gfb';
   document.getElementById('g-hint-box').classList.remove('show');
   document.getElementById('g-analysis').classList.remove('show');
-  const algo=G.algo==='box'?APP.t('boxMethod'):APP.t('partialProducts');
+  const algo=G.algo==='groups'?APP.t('groupMode'):G.algo==='box'?APP.t('boxMethod'):APP.t('partialProducts');
   announce(`${APP.t('problem')} ${G.q} ${APP.t('ofText')||'of'} ${G.totalQ}. ${algo}: ${APP.fmtNum(G.n1)} × ${APP.fmtNum(G.n2)}`,'polite');
   renderGameStep();
-  startGTimer();
+  byId('g-timer-wrap').style.display=G.algo==='groups'?'none':'';
+  byId('g-ft-btn').style.display=G.algo==='groups'?'none':'';
+  if(G.algo==='groups'){clearGTimer();byId('fact-ref-panel').classList.remove('open');byId('g-timer-ext-badge').style.display='none';}else startGTimer();
   renderSdots();
 }
 
 function buildGameSteps(){
   const G=APP.G,pv1=placeVals(G.n1),pv2=placeVals(G.n2);
   G.steps=[];G.stepIdx=0;G.stepSolved=[];
+  if(G.algo==='groups'){G.steps=[{a:G.n1,b:G.n2,val:G.n1*G.n2}];G.stepSolved=[false];return;}
   pv2.forEach(b=>pv1.forEach(a=>{G.steps.push({a,b,val:a*b});G.stepSolved.push(false);}));
 }
 
 function renderGameStep(){
   const G=APP.G;
-  document.getElementById('g-step-content').innerHTML=G.algo==='box'?buildGameBox():buildGamePP();
+  document.getElementById('g-step-content').innerHTML=G.algo==='groups'?groupVisual(G.n1,G.n2,G.q%2?'groups':'array'):G.algo==='box'?buildGameBox():buildGamePP();
+  if(G.algo==='groups')byId('g-box-fmt-chooser').style.display='none';
   const prompt=document.getElementById('g-prompt'),ansRow=document.getElementById('g-step-ans'),hBtn=document.getElementById('g-hint-btn');
-  document.getElementById('g-sfb').textContent='';
+  document.getElementById('g-sfb').textContent='';document.getElementById('g-sfb').className='sfb';
   if(G.stepIdx<G.steps.length){
     const s=G.steps[G.stepIdx];
     prompt.style.display='flex';
     document.getElementById('g-prompt-txt').innerHTML=`<span dir="ltr">${APP.t('whatIs')} ${APP.fmtNum(s.a)} × ${APP.fmtNum(s.b)} ${APP.t('equals')}</span>`;
+    if(G.algo==='groups')document.getElementById('g-prompt-txt').textContent=APP.t('groupQuestion')+' '+groupAddition(G.n1,G.n2)+' = ?';
     ansRow.style.display='flex'; hBtn.style.display='block'; hBtn.textContent='💡 '+APP.t('hint');
-    document.getElementById('g-hint-box').textContent=genHint(s.a,s.b);
+    document.getElementById('g-hint-box').textContent=G.algo==='groups'?'Count each group, then add '+groupAddition(s.a,s.b)+'.':genHint(s.a,s.b);
     document.getElementById('g-hint-btn').setAttribute('aria-expanded','false');
     const inp=document.getElementById('g-step-inp'); inp.value=''; inp.className='game-step-inp';
     document.getElementById('g-analysis').classList.remove('show');
     updateGameARIA();
     // Announce step to screen reader
-    announce(`${APP.t('stepTitle2')} ${G.stepIdx+1} ${APP.t('ofText')||'of'} ${G.steps.length}: ${APP.t('whatIs')} ${APP.fmtNum(s.a)} × ${APP.fmtNum(s.b)}`,'polite');
+    announce(G.algo==='groups'?`${s.a} equal groups of ${s.b}. ${groupAddition(s.a,s.b)}. How many altogether?`:`${APP.t('stepTitle2')} ${G.stepIdx+1} ${APP.t('ofText')||'of'} ${G.steps.length}: ${APP.t('whatIs')} ${APP.fmtNum(s.a)} × ${APP.fmtNum(s.b)}`,'polite');
     // Auto-TTS if enabled
     setTimeout(()=>{ ttsQuestion(); setTimeout(()=>inp.focus(),80); },100);
   } else {
@@ -4483,6 +4533,7 @@ function genHint(a,b){
   return APP.fmtNum(a)+' × '+APP.fmtNum(b)+' = '+parts.map(n=>APP.fmtNum(n)).join(' × ')+' = ?';
 }
 function toggleGameHint(){
+  if(!APP.G||APP.G.locked||APP.G.questionDone)return;
   const box=document.getElementById('g-hint-box');
   box.classList.toggle('show');
   const btn=document.getElementById('g-hint-btn');
@@ -4498,6 +4549,7 @@ function toggleGameHint(){
 
 function checkStep(){
   const G=APP.G;if(G.locked||G.questionDone||G.stepIdx>=G.steps.length) return;
+  if(G.algo==='groups'||G.steps.length===1)return submitFinal(true);
   const inp=document.getElementById('g-step-inp'),sfb=document.getElementById('g-sfb');
   const val=parseWholeAnswer(inp.value);
   if(isNaN(val)){inp.classList.add('shk');setTimeout(()=>inp.classList.remove('shk'),320);return;}
@@ -4518,23 +4570,37 @@ function checkStep(){
     setTimeout(()=>{if(APP.G===G&&G.q===q&&!G.questionDone){G.locked=false;renderGameStep();}},700);
   } else {
     inp.classList.add('no','shk');
-    const errMsg=APP.t('tryAgain');
-    sfb.textContent=errMsg; sfb.className='sfb no';
-    announce(errMsg+' — '+genAnalysis(s.a,s.b,val,s.val),'assertive');
-    beep(false);
-    const an=document.getElementById('g-analysis');an.classList.add('show');an.textContent='💬 '+genAnalysis(s.a,s.b,val,s.val);
-    const key=`${s.a}×${s.b}`;G.wrongAttempts[key]=(G.wrongAttempts[key]||0)+1;classErrPatterns[key]=(classErrPatterns[key]||0)+1;
-    setTimeout(()=>{if(APP.G===G&&G.q===q&&!G.questionDone){G.locked=false;inp.classList.remove('no','shk');inp.value='';inp.focus();sfb.textContent='';sfb.className='sfb';}},1200);
+    finishWrongQuestion('partial_product_incorrect',val,s.val,s.a,s.b,false);
   }
 }
 
 function genAnalysis(a,b,given,correct){
   const t=k=>APP.t(k);
   if(given===a+b) return t('addedInstead');
-  if(Math.abs(given-correct)<=2) return `${t('soClose')} ${Math.abs(given-correct)}${t('byOnly')?(' '+t('byOnly')):''}`;
-  if(given<correct) return `${t('tooSmall')} ${APP.fmtNum(a)}.`;
-  return t('tooLarge');
+  if(Math.abs(given-correct)<=2) return t('soClose');
+  return given<correct?t('tooSmall'):t('tooLarge');
 }
+function finishWrongQuestion(reason,answer,expected,a,b,finalVisible){
+  const G=APP.G;if(G.questionDone)return;
+  G.questionDone=true;G.locked=true;clearGTimer();const q=G.q;
+  G.skillData[G.algo].total++;G.streak=0;
+  const key=G.n1+'×'+G.n2;G.wrongAttempts[key]=(G.wrongAttempts[key]||0)+1;
+  const errorKey=a+'×'+b;classErrPatterns[errorKey]=(classErrPatterns[errorKey]||0)+1;
+  recordGameEvent('question_result',null,G.n1*G.n2,{is_correct:0,outcome:reason,response_time_ms:Date.now()-G.itemStart});
+  logClassActivity(false,G.n1,G.n2,reason==='partial_product_incorrect'?null:answer);
+  if(G.isCoop&&APP.coopState){const cs=APP.coopState;cs.teamStreak=0;cs.currentPlayer=(cs.currentPlayer+1)%cs.players.length;renderCoopBar();}
+  const fb=byId(finalVisible?'g-gfb':'g-sfb');
+  const equation=G.algo==='groups'?groupAddition(a,b)+' = '+APP.fmtNum(expected):APP.fmtNum(a)+' × '+APP.fmtNum(b)+' = '+APP.fmtNum(expected);
+  const explanation=reason==='timeout'?APP.t('timesUp'):APP.t('incorrect')+(reason==='partial_product_incorrect'?genAnalysis(a,b,answer,expected)+' ':'');
+  const msg=explanation+' '+equation+(reason==='partial_product_incorrect'?' · '+APP.fmtNum(G.n1)+' × '+APP.fmtNum(G.n2)+' = '+APP.fmtNum(G.n1*G.n2):'');
+  fb.className=finalVisible?'gfb no':'sfb no';fb.textContent=msg;
+  const next=document.createElement('button');next.className='btn btn-primary btn-sm';next.style.marginTop='10px';next.textContent=G.q===G.totalQ?'See results':APP.t('nextQuestion');
+  next.onclick=()=>{if(APP.G===G&&G.q===q&&!G.ended&&byId('game').classList.contains('active')){next.disabled=true;nextQ();}};
+  fb.append(document.createElement('br'),next);
+  byId('g-str').textContent=0;renderSdots();announce(msg,'assertive');ttsSpeak(msg);beep(false);
+  next.focus();
+}
+
 
 function showFinalStep(){
   const G=APP.G,total=G.steps.reduce((a,s)=>a+s.val,0);
@@ -4550,9 +4616,10 @@ function showFinalStep(){
   setTimeout(()=>document.getElementById('g-final-inp').focus(),80);
 }
 
-function submitFinal(){
-  const G=APP.G,inp=document.getElementById('g-final-inp'),fb=document.getElementById('g-gfb');
-  if(G.locked||G.questionDone||G.stepIdx!==G.steps.length)return;
+function submitFinal(direct=false){
+  const G=APP.G;direct=direct===true&&(G.algo==='groups'||G.steps.length===1);
+  const inp=byId(direct?'g-step-inp':'g-final-inp'),fb=byId(direct?'g-sfb':'g-gfb');
+  if(G.locked||G.questionDone||(!direct&&G.stepIdx!==G.steps.length))return;
   const val=parseWholeAnswer(inp.value);
   if(isNaN(val)){inp.classList.add('shk');setTimeout(()=>inp.classList.remove('shk'),320);return;}
   G.locked=true; const q=G.q;
@@ -4560,8 +4627,9 @@ function submitFinal(){
   recordGameEvent('final',val,total,{step_index:G.steps.length+1,attempt:++G.finalAttempt,response_time_ms:Date.now()-G.itemStart});
   if(val===total){
     G.questionDone=true;clearGTimer();
+    recordGameEvent('question_result',val,total,{is_correct:1,outcome:'correct_first_attempt',response_time_ms:Date.now()-G.itemStart});
     G.correct++;G.streak++;if(G.streak>G.bestStreak)G.bestStreak=G.streak;
-    const tBonus=Math.round((G.timerVal/G.timerMax)*60),mult=G.streak>=5?1.5:1,hBonus=G.hintUsed?0:15;
+    const tBonus=G.algo==='groups'?0:Math.round((G.timerVal/G.timerMax)*60),mult=G.streak>=5?1.5:1,hBonus=G.hintUsed?0:15;
     const pts=Math.round((100+tBonus+hBonus)*mult);
     G.score+=pts;G.xpEarned+=15+G.streak*2;G.skillData[G.algo].correct++;G.skillData[G.algo].total++;
     // Coop
@@ -4573,7 +4641,7 @@ function submitFinal(){
     }
     gainXP(15+G.streak*2);inp.classList.add('ok');
     const corrMsg=`${APP.t('correct')} ${APP.fmtNum(G.n1)} × ${APP.fmtNum(G.n2)} = ${APP.fmtNum(total)}. +${pts} ${APP.t('score').toLowerCase()}`;
-    fb.innerHTML=`<span dir="ltr">${corrMsg}</span>`; fb.className='gfb ok';
+    fb.innerHTML=`<span dir="ltr">${corrMsg}</span>`; fb.className=direct?'sfb ok':'gfb ok';
     announce(corrMsg,'assertive');
     ttsSpeak(corrMsg);
     spawnParticles();showFloat(`+${pts}`);beep(true);
@@ -4582,16 +4650,8 @@ function submitFinal(){
     logClassActivity(true,G.n1,G.n2,total);
     setTimeout(()=>{if(APP.G===G&&G.q===q&&document.getElementById('game').classList.contains('active'))nextQ();},1500);
   } else {
-    G.streak=0;
-    if(G.isCoop&&APP.coopState){APP.coopState.teamStreak=0;renderCoopBar();}
-    inp.classList.add('no','shk');setTimeout(()=>inp.classList.remove('shk'),320);
-    const wrngMsg=APP.t('tryAgain');
-    fb.textContent=wrngMsg; fb.className='gfb no';
-    announce(wrngMsg,'assertive');
-    beep(false);
-    document.getElementById('g-str').textContent=G.streak;renderSdots();
-    logClassActivity(false,G.n1,G.n2,val);
-    setTimeout(()=>{if(APP.G===G&&G.q===q&&!G.questionDone){G.locked=false;inp.classList.remove('no');inp.value='';inp.focus();fb.textContent='';fb.className='gfb';}},1400);
+    inp.classList.add('no','shk');
+    finishWrongQuestion('incorrect_total',val,total,G.n1,G.n2,!direct);
   }
 }
 
@@ -4616,20 +4676,10 @@ function startGTimer(){
 }
 function clearGTimer(){clearInterval(APP.G.timerInt||null);}
 function timeOut(){
-  const G=APP.G,total=G.steps.reduce((a,s)=>a+s.val,0);
-  if(G.questionDone)return;
-  G.questionDone=true;G.locked=true;const q=G.q;
-  recordGameEvent('timeout',null,total,{response_time_ms:Date.now()-G.itemStart});
-  G.skillData[G.algo].total++;
-  if(G.isCoop&&APP.coopState){const cs=APP.coopState;cs.teamStreak=0;cs.currentPlayer=(cs.currentPlayer+1)%cs.players.length;renderCoopBar();}
-  G.streak=0;renderSdots();
-  const touMsg=`${APP.t('timesUp')} ${APP.fmtNum(G.n1)} × ${APP.fmtNum(G.n2)} = ${APP.fmtNum(total)}`;
-  document.getElementById('g-gfb').innerHTML=`<span dir="ltr">${touMsg}</span>`;
-  document.getElementById('g-gfb').className='gfb no';
-  document.getElementById('g-str').textContent=0;
-  announce(touMsg,'assertive');
-  ttsSpeak(APP.t('timesUp'));
-  setTimeout(()=>{if(APP.G===G&&G.q===q&&document.getElementById('game').classList.contains('active'))nextQ();},2200);
+  const G=APP.G;if(G.questionDone)return;
+  const total=G.n1*G.n2;
+  recordGameEvent('timeout',null,total,{is_correct:0,response_time_ms:Date.now()-G.itemStart});
+  finishWrongQuestion('timeout',null,total,G.n1,G.n2,byId('g-final-card').style.display!=='none');
 }
 function renderSdots(){
   const G=APP.G,el=document.getElementById('g-sdots');el.innerHTML='';
@@ -4638,10 +4688,11 @@ function renderSdots(){
 
 /* ── RESULTS ── */
 function endGame(){
-  clearGTimer();const G=APP.G,s=APP.student;
+  clearGTimer();const G=APP.G,s=APP.student;if(G.ended)return;G.ended=true;
+  const perfect=G.totalQ>0&&G.correct===G.totalQ;
   const acc=G.totalQ>0?Math.round(G.correct/G.totalQ*100):0;
   let t2='🏆',ti='',sub='';
-  if(acc===100){t2='💎';ti=APP.t('perfect');sub=APP.t('subPerfect');}
+  if(perfect){t2='💎';ti=APP.t('perfect');sub=APP.t('subPerfect');}
   else if(acc>=80){t2='🥇';ti=APP.t('amazing');sub=APP.t('subAmazing');}
   else if(acc>=60){t2='🥈';ti=APP.t('goodJob');sub=APP.t('subGoodJob');}
   else if(acc>=40){t2='🥉';ti=APP.t('keepGoing');sub=APP.t('subKeepGoing');}
@@ -4650,13 +4701,14 @@ function endGame(){
     s.totalCorrect+=G.correct;s.totalAttempts+=G.totalQ;
     if(G.bestStreak>s.bestStreak)s.bestStreak=G.bestStreak;
     if(G.score>s.bestScore)s.bestScore=G.score;
-    if(acc===100)s.perfectSessions++;
+    if(perfect)s.perfectSessions++;
     if(!G.hintThisSession)s.noHintSessions++;
     // Per-algorithm accuracy tracking
     s.boxAttempts=(s.boxAttempts||0)+G.skillData.box.total;
     s.boxCorrect=(s.boxCorrect||0)+G.skillData.box.correct;
     s.ppAttempts=(s.ppAttempts||0)+G.skillData.pp.total;
     s.ppCorrect=(s.ppCorrect||0)+G.skillData.pp.correct;
+    s.groupAttempts=(s.groupAttempts||0)+G.skillData.groups.total;s.groupCorrect=(s.groupCorrect||0)+G.skillData.groups.correct;
     // Stage accuracy
     if(!s.stageAccuracy)s.stageAccuracy=APP.getStages().map(()=>null);
     if(!s.stageAttempts)s.stageAttempts=APP.getStages().map(()=>0);
@@ -4665,7 +4717,7 @@ function endGame(){
     s.stageAccuracy[G.stageIdx]=counts.total?Math.round(100*counts.correct/counts.total):null;
     s.stageAttempts[G.stageIdx]=(s.stageAttempts[G.stageIdx]||0)+1;
     s.sessions=s.sessions||[];
-    s.sessions.push({diff:G.stage.lbl,algo:G.gameAlgo,correct:G.correct,total:G.totalQ,acc,score:G.score,date:new Date().toLocaleDateString()});
+    s.sessions.push({scoring_version:'first_attempt_v1',diff:G.stage.lbl,algo:G.gameAlgo,correct:G.correct,total:G.totalQ,acc,score:G.score,date:new Date().toLocaleDateString()});
     if(s.sessions.length>50)s.sessions.shift();
     // Sync real student into teacher roster (creates or updates)
     syncRealStudent(s,G.score,G.correct,G.totalQ,G.bestStreak,G.skillData);
@@ -4676,6 +4728,8 @@ function endGame(){
   document.getElementById('r-sub').textContent=sub;
   document.getElementById('r-sc').textContent=APP.fmtNum(G.score);
   document.getElementById('r-cor').textContent=`${G.correct}/${G.totalQ}`;
+  byId('r-cor-lbl').textContent='Correct first try';byId('r-analysis-title').textContent='Questions to revisit';
+  byId('r-round-note').textContent=(G.totalQ-G.correct)+' missed · '+G.correct+' correct. Each question counts once.';
   document.getElementById('r-acc').setAttribute('dir','ltr');
   document.getElementById('r-acc').textContent=acc+'%';
   document.getElementById('r-best').setAttribute('dir','ltr');
@@ -4690,10 +4744,11 @@ function endGame(){
   // Skill bars
   const bA=G.skillData.box.total>0?Math.round(G.skillData.box.correct/G.skillData.box.total*100):null;
   const pA=G.skillData.pp.total>0?Math.round(G.skillData.pp.correct/G.skillData.pp.total*100):null;
-  document.getElementById('r-skill-bars').innerHTML=[
+  byId('r-skill-title').textContent=G.gameAlgo==='groups'?'Performance with equal groups and arrays':'Performance by algorithm';
+  document.getElementById('r-skill-bars').innerHTML=(G.gameAlgo==='groups'?[{lbl:APP.t('groupMode'),acc:G.skillData.groups.total?Math.round(G.skillData.groups.correct/G.skillData.groups.total*100):null,col:'var(--green)'}]:[
     {lbl:APP.t('boxMethod'),acc:bA,col:'var(--green)'},
     {lbl:APP.t('partialProducts'),acc:pA,col:'var(--orange)'},
-  ].map(r=>`<div class="skill-bar-row"><div class="skill-bar-lbl">${r.lbl}</div>
+  ]).map(r=>`<div class="skill-bar-row"><div class="skill-bar-lbl">${r.lbl}</div>
     <div class="skill-bar-track"><div class="skill-bar-fill" style="width:${r.acc||0}%;background:${r.col};${document.documentElement.dir==='rtl'?'float:right;':''}"></div></div>
     <div class="skill-bar-pct" dir="ltr">${r.acc!==null?r.acc+'%':'—'}</div></div>`).join('');
   // Coop results
@@ -4713,7 +4768,9 @@ function endGame(){
     </div>`;
   } else { coopSec.style.display='none'; }
   // Badges
-  const earned=s?ACHIEVEMENTS.filter(a=>a.fn(s)):[];
+  const roundStats={totalCorrect:G.correct,bestStreak:G.bestStreak,perfectSessions:perfect?1:0,bestScore:G.score,noHintSessions:G.hintThisSession?0:1};
+  const roundIds=['first','fire','gem','star','nohint',...(G.gameAlgo==='groups'?[]:['bolt'])];
+  const earned=ACHIEVEMENTS.filter(a=>roundIds.includes(a.id)&&a.fn(roundStats));
   document.getElementById('r-badges').innerHTML=earned.length?
     earned.map(a=>`<div class="badge-chip">${a.icon} ${APP.t(a.nameKey)}</div>`).join(''):
     `<div style="color:var(--muted);font-size:12px;">${APP.t('noBadges')}</div>`;
@@ -4800,6 +4857,7 @@ function syncRealStudent(studentObj, score, correct, total, streak, skills){
   entry.online = true;
   entry.boxAttempts=(entry.boxAttempts||0)+skills.box.total; entry.boxCorrect=(entry.boxCorrect||0)+skills.box.correct;
   entry.ppAttempts=(entry.ppAttempts||0)+skills.pp.total; entry.ppCorrect=(entry.ppCorrect||0)+skills.pp.correct;
+  entry.groupAttempts=(entry.groupAttempts||0)+(skills.groups?.total||0);entry.groupCorrect=(entry.groupCorrect||0)+(skills.groups?.correct||0);
 }
 function addSimStudent(){
   const used=simStudents.map(s=>s.name),avail=SIM_NAMES.filter(n=>!used.includes(n));
@@ -5189,7 +5247,7 @@ function logResearchSession(G, student){
     score: G.score || 0,
     best_streak: G.bestStreak || 0,
     hint_used: G.hintThisSession ? 1 : 0,
-    app_version: 'Numara-Review-v2.0',
+    app_version: 'Numara-Review-v2.1',
     xp_earned: G.xpEarned || 0,
     box_correct: (G.skillData && G.skillData.box) ? G.skillData.box.correct : 0,
     box_total: (G.skillData && G.skillData.box) ? G.skillData.box.total : 0,
@@ -5353,7 +5411,7 @@ function finishAssessment(){
     ts: new Date().toISOString(), start_ts: ASSESS.startTs,
     type: ASSESS.type, pilot_id: ASSESS.context.study,
     instrument_version:ASSESS.context.instrument,
-    app_version: 'Numara-Review-v2.0',
+    app_version: 'Numara-Review-v2.1',
     condition: ASSESS.context.condition, school: '',
     class_label: ASSESS.context.classLevel, teacher_id: '',
     anon_id: ASSESS.anonId,
@@ -5422,7 +5480,7 @@ function exportFullBundle(){
   var sessions=APP.store.get('research_sessions')||[];
   var assessments=APP.store.get('research_assessments')||[];
   var bundle={
-    setup:{export_ts:new Date().toISOString(),scope:'local_review',app_version:'Numara-Review-v2.0',session_count:sessions.length,assess_count:assessments.length,studies:allClasses().filter(c=>c.study).map(c=>({study:c.study,classroom_code:c.code,class_level:c.level,condition:c.condition,curriculum:c.curriculum}))},
+    setup:{export_ts:new Date().toISOString(),scope:'local_review',app_version:'Numara-Review-v2.1',session_count:sessions.length,assess_count:assessments.length,studies:allClasses().filter(c=>c.study).map(c=>({study:c.study,classroom_code:c.code,class_level:c.level,condition:c.condition,curriculum:c.curriculum}))},
     sessions:sessions,
     assessments:assessments,
     events:APP.store.get('research_events_v2')||[]
@@ -5556,7 +5614,7 @@ function setExtTime(val){
   if(b){var m=APP.extTimeMult;if(m>1){b.style.display='inline';b.textContent=m===999?'∞':'×'+m;}else b.style.display='none';}
 }
 
-/* Numara v2.0 review edition — local-first workspaces */
+/* Numara v2.1 review edition — local-first workspaces */
 const byId=id=>document.getElementById(id);
 const makeId=()=>globalThis.crypto?.randomUUID?.()||('local-'+Date.now()+'-'+Math.random().toString(36).slice(2));
 function classLevel(stage){return stage.level||stage.lbl.split(' — ')[0];}
@@ -5574,9 +5632,9 @@ function openClassroom(){APP.mode='classroom';APP.student=null;showScreen('class
 function backStudentLogin(){showScreen(APP.mode==='classroom'?'classroom-menu':'landing');}
 function openStudent(mode){APP.mode=mode;APP.student=null;APP.selectedClass='';currentJoinedClass=null;byId('login-code-group').style.display=mode==='classroom'?'':'none';byId('login-guest-btn').style.display=mode==='classroom'?'none':'';byId('login-title').textContent=mode==='classroom'?'Join your classroom':'Start independent learning';byId('login-name-lbl').textContent=mode==='classroom'?'Assigned pupil ID or nickname':'Your nickname';byId('l-name').value='';byId('l-code').value='';byId('login-error').textContent='';fillLevelSelect('l-class');byId('l-class').disabled=mode==='classroom';byId('l-class-note').textContent=mode==='classroom'?'Your teacher assigns the level automatically after you enter your code.':'Your class level determines your learning tasks.';showScreen('student-login');}
 function syncJoinLevel(){if(APP.mode!=='classroom')return;const c=classByCode(byId('l-code').value.trim().toUpperCase());if(c&&c.curriculum===APP.curriculum){byId('l-class').value=c.level;byId('l-class-note').textContent='Assigned: '+c.level+' · '+c.name;}else{byId('l-class').value='';byId('l-class-note').textContent='Enter a class code created in this browser for the selected curriculum.';}}
-function applyClassAssignment(){if(!currentJoinedClass)return;APP.opts.diff=currentJoinedClass.stage;APP.opts.algo=currentJoinedClass.algorithm;APP.opts.qcount=currentJoinedClass.count;}
+function applyClassAssignment(){if(!currentJoinedClass)return;APP.opts.diff=currentJoinedClass.stage;APP.opts.algo=isFoundation()?'groups':currentJoinedClass.algorithm==='groups'?'both':currentJoinedClass.algorithm;APP.opts.qcount=currentJoinedClass.count;}
 function canLearn(){if(APP.mode==='classroom'&&currentJoinedClass&&classByCode(currentJoinedClass.code)?.condition==='control'){alert('This classroom is assigned to the control condition. Numara intervention activities are unavailable in Classroom mode.');return false;}return !!APP.student;}
-function openClassLevel(level){APP.selectedClass=level;APP.opts.diff=allowedClassIndices(level)[0]??0;}
+function openClassLevel(level){APP.selectedClass=level;APP.opts.diff=allowedClassIndices(level)[0]??0;APP.opts.algo=isFoundation()?'groups':'both';}
 const legacyLoginStudent=loginStudent;
 loginStudent=function(){
   const mode=APP.mode;const name=byId('l-name').value.trim();let level=byId('l-class').value;
@@ -5606,21 +5664,29 @@ function refreshLearnerView(){
   renderDiffButtons('diff-buttons');renderDiffButtons('diff-buttons2');renderProgStages();
   const std=currentClassStage().std;
   ['lc-box-std','lc-pp-std','tut-box-std','tut-pp-std'].forEach(id=>el(id,std));
+  const foundation=isFoundation();
+  byId('algorithm-learn-grid').style.display=foundation?'none':'';
+  byId('groups-learn-grid').style.display=foundation?'':'none';
+  byId('algorithm-options').style.display=foundation?'none':'';
+  byId('algo-lbl').style.display=foundation?'none':'';
+  byId('tab-tools-btn').style.display=foundation?'none':'';
+  if(foundation){byId('learn-title').textContent='Discover multiplication';byId('learn-sub').textContent='Explore groups, rows and repeated addition. Take your time!';}
+  else{byId('learn-title').textContent='Choose a tutorial';byId('learn-sub').textContent='Learn multiplication algorithms step by step.';}
   const assigned=APP.mode==='classroom';
-  byId('preassess-note').textContent=assigned?'Teacher assignment: '+currentClassStage().lbl+' · '+APP.opts.qcount+' questions':'Questions are restricted to '+APP.selectedClass+'.';
+  byId('preassess-note').textContent=assigned?'Teacher assignment: '+currentClassStage().lbl+' · '+APP.opts.qcount+' questions':'Questions are restricted to '+APP.selectedClass+'.'+(foundation?' Count equal groups and arrays at your own pace.':'');
   for(const b of document.querySelectorAll('#panel-practise button[onclick*="setOpt"]')){if(!b.closest('#diff-buttons'))b.disabled=assigned;}
   byId('tab-coop-btn').style.display=currentJoinedClass?.study?'none':'';
   byId('tab-reasoning-btn').style.display=currentJoinedClass?.study?'none':'';
   byId('tab-learn-btn').click();
 }
-function newClassroom(){activeClassCode='';byId('classroom-select').value='';byId('classroom-name').value='';fillLevelSelect('classroom-level');byId('classroom-stage').replaceChildren(new Option('Select a class level',''));byId('classroom-algo').value='both';byId('classroom-count').value='10';byId('new-room-code').value='';byId('t-room-code').textContent='Not created';byId('classroom-status').textContent='Enter a class name and level, then save.';simStudents=[];classLog=[];classErrPatterns={};renderTeacherDash();}
+function newClassroom(){activeClassCode='';byId('classroom-select').value='';byId('classroom-name').value='';fillLevelSelect('classroom-level');byId('classroom-stage').replaceChildren(new Option('Select a class level',''));syncAssignmentApproaches('');byId('classroom-count').value='10';byId('new-room-code').value='';byId('t-room-code').textContent='Not created';byId('classroom-status').textContent='Enter a class name and level, then save.';simStudents=[];classLog=[];classErrPatterns={};renderTeacherDash();}
 function refreshClassSelector(){const sel=byId('classroom-select');sel.replaceChildren(new Option('New classroom',''));allClasses().filter(c=>c.curriculum===APP.curriculum).forEach(c=>sel.add(new Option(c.name+' · '+c.code,c.code)));sel.value=activeClassCode;}
-function renderAssignmentStages(){const level=byId('classroom-level').value,sel=byId('classroom-stage');sel.replaceChildren();if(!level){sel.add(new Option('Select a class level',''));return;}allowedClassIndices(level).forEach(i=>sel.add(new Option(APP.getStages()[i].lbl,String(i))));}
-function selectClassroom(code){if(!code){newClassroom();return;}const c=classByCode(code);if(!c||c.curriculum!==APP.curriculum)return;activeClassCode=code;refreshClassSelector();byId('classroom-name').value=c.name;fillLevelSelect('classroom-level',c.level);renderAssignmentStages();byId('classroom-stage').value=String(c.stage);byId('classroom-algo').value=c.algorithm;byId('classroom-count').value=String(c.count);byId('new-room-code').value=code;byId('t-room-code').textContent=code;byId('classroom-status').textContent='Saved local class: '+c.level+(c.study?' · '+c.condition:'');loadClassSummary(code);renderTeacherDash();}
+function renderAssignmentStages(){const level=byId('classroom-level').value,sel=byId('classroom-stage');syncAssignmentApproaches(level);sel.replaceChildren();if(!level){sel.add(new Option('Select a class level',''));return;}allowedClassIndices(level).forEach(i=>sel.add(new Option(APP.getStages()[i].lbl,String(i))));}
+function selectClassroom(code){if(!code){newClassroom();return;}const c=classByCode(code);if(!c||c.curriculum!==APP.curriculum)return;activeClassCode=code;refreshClassSelector();byId('classroom-name').value=c.name;fillLevelSelect('classroom-level',c.level);renderAssignmentStages();byId('classroom-stage').value=String(c.stage);byId('classroom-algo').value=APP.getStages()[c.stage]?.foundation?'groups':c.algorithm==='groups'?'both':c.algorithm;byId('classroom-count').value=String(c.count);byId('new-room-code').value=code;byId('t-room-code').textContent=code;byId('classroom-status').textContent='Saved local class: '+c.level+(c.study?' · '+c.condition:'');loadClassSummary(code);renderTeacherDash();}
 function saveClassroom(){const name=byId('classroom-name').value.trim(),level=byId('classroom-level').value,stage=Number(byId('classroom-stage').value);if(!name||!levelOptions().includes(level)||!allowedClassIndices(level).includes(stage)){byId('classroom-status').textContent='Enter a name, class level and matching assignment.';return;}
   const rows=allClasses(),existing=rows.find(c=>c.code===activeClassCode);if(existing?.study&&existing.level!==level){byId('classroom-status').textContent='Class level is locked after study assignment; create a new class instead.';return;}
   let code=existing?.code;if(!code){do{code='NM'+Math.random().toString(36).slice(2,8).toUpperCase().padEnd(6,'0')}while(rows.some(c=>c.code===code));}
-  const record={...existing,code,name,level,curriculum:APP.curriculum,stage,algorithm:byId('classroom-algo').value,count:Number(byId('classroom-count').value)};
+  const record={...existing,code,name,level,curriculum:APP.curriculum,stage,algorithm:APP.getStages()[stage].foundation?'groups':byId('classroom-algo').value,count:Number(byId('classroom-count').value)};
   writeClasses([...rows.filter(c=>c.code!==code),record]);activeClassCode=code;selectClassroom(code);byId('classroom-status').textContent='Class saved. Pupil join code: '+code;announce('Class saved','polite');
 }
 function loadClassSummary(code){const data=APP.store.get('numara_class_summary_'+code)||{};simStudents=(data.students||[]).filter(s=>s.isReal);classLog=data.activity||[];classErrPatterns=data.errors||{};}
@@ -5633,7 +5699,7 @@ logClassActivity=function(ok,n1,n2,ans){if(APP.mode!=='classroom'||!currentJoine
 const oldSyncRealStudent=syncRealStudent;
 syncRealStudent=function(student,score,correct,total,streak,skills){if(APP.mode!=='classroom'||!currentJoinedClass)return;oldSyncRealStudent(student,score,correct,total,streak,skills);const row=simStudents.find(s=>s.code===student.code&&s.name===student.name);if(row){row.online=false;row.stageAttempts=student.stageAttempts||[];}saveClassSummary(currentJoinedClass.code);};
 const legacyRenderReports=renderReports;
-renderReports=function(){legacyRenderReports();byId('r-sessions').textContent=simStudents.length?simStudents.reduce((a,s)=>a+(s.stageAttempts||[]).reduce((x,y)=>x+y,0),0):'0';};
+renderReports=function(){legacyRenderReports();const c=classByCode(activeClassCode),foundation=!!(c&&CURRICULA[c.curriculum]?.stages[c.stage]?.foundation);byId('r-box-acc-lbl').textContent=foundation?'Equal groups and arrays accuracy':APP.t('boxAccuracy');byId('r-pp-acc').closest('.dash-tile').style.display=foundation?'none':'';if(foundation){const total=simStudents.reduce((a,s)=>a+(s.groupAttempts||0),0),correct=simStudents.reduce((a,s)=>a+(s.groupCorrect||0),0);byId('r-box-acc').textContent=total?Math.round(100*correct/total)+'%':'—';}byId('r-sessions').textContent=simStudents.length?simStudents.reduce((a,s)=>a+(s.stageAttempts||[]).reduce((x,y)=>x+y,0),0):'0';};
 function studyStatus(msg){byId('study-status').textContent=msg;}
 function populateStudyClasses(){const sel=byId('study-class'),prev=sel.value;sel.replaceChildren(new Option('Select a classroom',''));allClasses().forEach(c=>sel.add(new Option(c.name+' · '+c.code,c.code)));sel.value=prev||'';renderStudyRoster();}
 function renderStudyRoster(){const c=classByCode(byId('study-class').value);if(c?.study){byId('study-code').value=c.study;byId('study-arm').value=c.condition;}byId('study-roster').textContent=c?.study?'Study '+c.study+' · '+c.condition+' · '+(c.participants||[]).length+' participant(s): '+(c.participants||[]).join(', '):'No study enrolled for this classroom.';}
@@ -5644,7 +5710,7 @@ function exportClassSummary(){if(!activeClassCode||!simStudents.length){alert("N
 function refreshResearchEventSummary(){const events=APP.store.get('research_events_v2')||[];const responses=events.filter(e=>e.event_type==='step'||e.event_type==='final');byId('research-event-summary').textContent=events.length+' events · '+responses.filter(e=>e.is_correct===0).length+' incorrect responses · '+events.filter(e=>e.event_type==='hint').length+' hints';}
 function exportResearchEvents(){const rows=APP.store.get('research_events_v2')||[];if(!rows.length){studyStatus('No research events yet.');return;}downloadCSV(toCSV(rows),'numara_research_events.csv');}
 function classifyResponse(kind,answer,expected,a,b){if(answer==null||expected==null)return '';if(answer===expected)return 'correct';if(kind==='step'&&answer===a+b)return 'possible_operation_error';if(kind==='step'&&answer>0&&(answer*10===expected||answer===expected*10||answer*100===expected||answer===expected*100))return 'possible_place_value_error';return kind==='final'?'incorrect_total_unclassified':'incorrect_partial_product_unclassified';}
-function recordGameEvent(kind,answer,expected,extra={}){const G=APP.G,s=APP.student;if(!s||!G.sessionId||G.isCoop)return;const e={event_id:makeId(),timestamp:new Date().toISOString(),session_id:G.sessionId,item_id:G.sessionId+'-'+G.q,item_index:G.q,participant_id:s.research?.participant||null,study_id:s.research?.study||null,classroom_code:s.research?s.code:null,condition:s.research?.condition||null,class_level:APP.selectedClass,curriculum:APP.curriculum,algorithm:G.algo,factor_1:G.n1,factor_2:G.n2,event_type:kind,student_response:answer,expected_response:expected,is_correct:answer==null||expected==null?null:Number(answer===expected),error_indicator:classifyResponse(kind,answer,expected,extra.partial_a,extra.partial_b),hint_used:G.hintUsed?1:0,time_multiplier:APP.extTimeMult,...extra};G.events=G.events||[];G.events.push(e);if(s.research){const events=APP.store.get('research_events_v2')||[];events.push(e);APP.store.set('research_events_v2',events);}}
+function recordGameEvent(kind,answer,expected,extra={}){const G=APP.G,s=APP.student;if(!s||!G.sessionId||G.isCoop)return;const e={scoring_version:'first_attempt_v1',event_id:makeId(),timestamp:new Date().toISOString(),session_id:G.sessionId,item_id:G.sessionId+'-'+G.q,item_index:G.q,participant_id:s.research?.participant||null,study_id:s.research?.study||null,classroom_code:s.research?s.code:null,condition:s.research?.condition||null,class_level:APP.selectedClass,curriculum:APP.curriculum,algorithm:G.algo,factor_1:G.n1,factor_2:G.n2,event_type:kind,student_response:answer,expected_response:expected,is_correct:answer==null||expected==null?null:Number(answer===expected),error_indicator:classifyResponse(kind,answer,expected,extra.partial_a,extra.partial_b),hint_used:G.hintUsed?1:0,time_multiplier:APP.extTimeMult,...extra};G.events=G.events||[];G.events.push(e);if(s.research){const events=APP.store.get('research_events_v2')||[];events.push(e);APP.store.set('research_events_v2',events);}}
 function buildAssessmentForm(level,curriculum){const config=CURRICULA[curriculum];const stages=config.stages.filter(s=>classLevel(s)===level);if(!stages.length)return [];let seed=78031;for(const ch of curriculum+'|'+level)seed=(seed*31+ch.charCodeAt(0))>>>0;const pick=(lo,hi)=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return lo+seed%(hi-lo+1)};const results=[],seen=new Set();for(let i=0;i<20;i++){const stage=stages[i%stages.length];let a,b,key,tries=0;do{a=pick(...stage.n1);b=pick(...stage.n2);key=a+'x'+b;tries++;}while(seen.has(key)&&tries<100);seen.add(key);results.push({id:curriculum+'-'+level.replace(/\s/g,'')+'-V1-'+String(i+1).padStart(2,'0'),n1:a,n2:b,band:level,std:stage.std});}return results;}
 launchFixedAssessment=function(type){const c=classByCode(byId('study-class').value),participant=byId('study-participant').value.trim().toUpperCase();if(!c?.study||!c.participants?.includes(participant)){studyStatus('Select the enrolled classroom and enter a registered study ID before starting the assessment.');return;}const items=buildAssessmentForm(c.level,c.curriculum);if(items.length!==20){studyStatus('No fixed review form exists for this class.');return;}ASSESS.type=type;ASSESS.items=items;ASSESS.idx=0;ASSESS.answers=[];ASSESS.startTs=new Date().toISOString();ASSESS.anonId=participant;ASSESS.context={study:c.study,condition:c.condition,classLevel:c.level,instrument:c.curriculum+'-'+c.level+'-V1'};el('assess-type-label',type==='pre'?'Pre-assessment':'Post-assessment');el('assess-anon-id','ID: '+participant);byId('assess-question-area').style.display='block';byId('assess-result-area').style.display='none';showScreen('assessment');renderAssessItem();};
 let reasonCurrent=null;
